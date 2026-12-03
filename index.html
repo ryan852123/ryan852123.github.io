@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ryan – Portfólio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --sky1:#bcd7f2; --sky2:#f3f8fd; --bld:#8aa6c4; --win:rgba(255,255,255,.8); --win2:rgba(255,205,110,.9);
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --ink:#0d1a31; --muted:#3b4c68; --acc:#0a7ea4; --glow:rgba(10,126,164,.35);
   --glass:rgba(255,255,255,.5); --line:rgba(13,26,49,.2); --btn:#0d1a31; --btn-ink:#ffffff;
   box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
@@ -29,7 +30,12 @@ body{margin:0;min-height:100vh;background:var(--sky2) linear-gradient(var(--sky1
 #sky .b{fill:var(--bld)}#sky .w{fill:var(--win)}#sky .w2{fill:var(--win2)}
 main{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:40px 18px 64px}
 h1{font-size:clamp(3.2rem,15vw,6rem);line-height:.95;margin:0;font-weight:700;letter-spacing:-.02em;color:var(--acc);text-shadow:0 0 28px var(--glow)}
-h2{font-size:1.25rem;margin:0 0 12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+h2{font-family:var(--mono);font-size:1.05rem;margin:0 0 12px;font-weight:600;color:var(--acc)}
+h2::before{content:"// ";opacity:.6}
+h1::after{content:"▍";font-weight:400;margin-left:.06em;animation:cur 1s steps(1) infinite}
+@keyframes cur{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){h1::after{animation:none}}
+[hidden]{display:none!important}
 p{max-width:62ch;margin:0 0 12px}p:last-child{margin-bottom:0}
 .glass{background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:18px}
 .role{color:var(--muted);font-size:1.2rem;margin:14px 0 18px}
@@ -50,6 +56,24 @@ dialog{border:1px solid var(--acc);border-radius:14px;background:var(--glass);-w
 dialog::backdrop{background:rgba(5,10,23,.55)}
 dialog h3{margin:0 0 6px;font-size:1.4rem;overflow-wrap:anywhere}
 .close{float:right;background:none;border:0;color:var(--muted);font:inherit;font-size:1.7rem;line-height:1;cursor:pointer}
+.chips li,.tag{font-family:var(--mono);font-size:.85em}
+.ide{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-family:var(--mono);margin-top:12px}
+.ide-top{display:flex;align-items:center;gap:12px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:#ff5f56}.dots i:nth-child(2){background:#ffbd2e}.dots i:nth-child(3){background:#27c93f}
+.tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--line)}
+.tab{font:inherit;font-size:.85rem;padding:9px 14px;background:transparent;color:var(--muted);border:0;border-right:1px solid var(--line);cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--ink);background:var(--glass);box-shadow:inset 0 -2px 0 var(--acc)}
+.tab:focus-visible,.mini:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.bar{display:flex;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line)}
+.url{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:.8rem;border:1px solid var(--line);border-radius:8px;padding:5px 10px}
+.mini{font:inherit;font-size:.8rem;font-weight:600;color:var(--ink);background:transparent;border:1px solid var(--acc);border-radius:8px;padding:5px 10px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.view{position:relative;height:clamp(420px,72vh,740px);background:#fff}
+.pane{position:absolute;inset:0}.pane iframe{width:100%;height:100%;border:0;background:#fff}
+.boot{position:absolute;inset:0;display:flex;align-items:center;padding:20px;background:#0b1220;color:#8cf0a8;font-size:.9rem}
+.boot::after{content:"▍";animation:cur 1s steps(1) infinite;margin-left:4px}
+.status{display:flex;flex-wrap:wrap;gap:4px 14px;padding:6px 12px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted)}
+.status .on{color:#27c93f}
+.dica{font-size:.82rem;color:var(--muted);margin:10px 0 0}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 .btn.sec{background:var(--glass);color:var(--ink);border:1px solid var(--acc);box-shadow:none}
 .clock{color:var(--muted);font-size:.8rem;letter-spacing:.04em;margin-bottom:8px;font-variant-numeric:tabular-nums}
@@ -94,6 +118,19 @@ footer a{color:var(--acc);font-weight:700}
       <li><b>Análise e Desenvolvimento de Sistemas (ADS)</b><span>Cursando, online</span></li>
       <li><b>Ciência da Computação</b><span>3 períodos cursados, trancado</span></li>
     </ul>
+  </section>
+
+  <section class="glass" id="live">
+    <h2>rodando agora</h2>
+    <p>Apps no ar, funcionando de verdade. O código de cada um está no GitHub.</p>
+    <div class="ide" role="group" aria-label="Projetos rodando">
+      <div class="ide-top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>ryan@portfolio:~/projetos$ npm run dev</span></div>
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="bar"><span class="url" id="url"></span><a class="mini" id="abrir" target="_blank" rel="noopener">Abrir ↗</a><a class="mini" id="cod" target="_blank" rel="noopener">&lt;/&gt; Código</a><button class="mini" id="rec" aria-label="Recarregar">↻</button></div>
+      <div class="view" id="view"><div class="boot" id="espera">&gt; aguardando…</div></div>
+      <div class="status" id="status"></div>
+    </div>
+    <p class="dica">Não apareceu aqui? Alguns apps bloqueiam moldura ou o login dentro dela. Use Abrir ↗.</p>
   </section>
 
   <section class="glass">
@@ -176,6 +213,35 @@ fetch("https://api.github.com/users/ryan852123/repos?per_page=100&sort=pushed")
     desenhaProjetos();gm.textContent="";
   })
   .catch(function(){gm.innerHTML="Não consegui carregar os repositórios agora. Veja todos no <a href='https://github.com/ryan852123' target='_blank' rel='noopener'>GitHub</a>."});
+
+// vitrine: apps rodando em abas
+var APPS=[
+ {nome:"calculadora.html",vis:"ryan852123.github.io/calculadora.html",url:"calculadora.html",git:"https://github.com/ryan852123/ryan852123.github.io/blob/main/calculadora.html",stack:["HTML","CSS","JavaScript","PWA offline"]},
+ {nome:"igreja · ni3-app",vis:"ni3-app.vercel.app",url:"https://ni3-app.vercel.app/",git:"https://github.com/ryan852123/ni3-app",stack:["Next.js","Firebase","Vercel"]},
+ {nome:"pastor · /Alexandre",vis:"ni3-app.vercel.app/Alexandre",url:"https://ni3-app.vercel.app/Alexandre",git:"https://github.com/ryan852123/ni3-app",stack:["Next.js","Firebase","Vercel"]}
+];
+var tabsEl=document.getElementById("tabs"),viewEl=document.getElementById("view"),panes=[],cur=-1;
+APPS.forEach(function(a,i){
+  var b=document.createElement("button");b.className="tab";b.setAttribute("role","tab");b.setAttribute("aria-selected","false");b.textContent=a.nome;
+  b.onclick=function(){abre(i,false)};
+  b.onkeydown=function(e){if(e.key==="ArrowRight")abre((i+1)%APPS.length,true);else if(e.key==="ArrowLeft")abre((i+APPS.length-1)%APPS.length,true)};
+  tabsEl.appendChild(b);a.btn=b});
+function abre(i,foco){
+  var a=APPS[i],esp=document.getElementById("espera");cur=i;esp.hidden=true;
+  APPS.forEach(function(x,j){x.btn.setAttribute("aria-selected",j===i?"true":"false");x.btn.tabIndex=j===i?0:-1;if(panes[j])panes[j].hidden=j!==i});
+  if(!panes[i]){
+    var p=document.createElement("div"),bt=document.createElement("div"),f=document.createElement("iframe");
+    p.className="pane";p.setAttribute("role","tabpanel");bt.className="boot";bt.textContent="> iniciando "+a.nome+"…";
+    f.title=a.nome;f.allow="clipboard-write; fullscreen";f.onload=function(){bt.hidden=true};f.src=a.url;
+    p.appendChild(f);p.appendChild(bt);viewEl.appendChild(p);panes[i]=p}
+  document.getElementById("url").textContent=a.vis;
+  document.getElementById("abrir").href=a.url;document.getElementById("cod").href=a.git;
+  var st=document.getElementById("status");st.innerHTML="";
+  ["● online"].concat(a.stack,["branch: main"]).forEach(function(s,k){var e=document.createElement("span");e.textContent=s;if(!k)e.className="on";st.appendChild(e)});
+  if(foco)a.btn.focus()}
+document.getElementById("rec").onclick=function(){if(cur<0)return;var p=panes[cur];p.querySelector(".boot").hidden=false;p.querySelector("iframe").src=APPS[cur].url};
+if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();abre(0,false)}},{rootMargin:"200px"});io.observe(document.getElementById("live"))}
+else abre(0,false);
 
 // pílulas: textos escondidos até tocar
 var TX={
