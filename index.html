@@ -58,6 +58,9 @@ dialog h3{margin:0 0 6px;font-size:1.4rem;overflow-wrap:anywhere}
 .close{float:right;background:none;border:0;color:var(--muted);font:inherit;font-size:1.7rem;line-height:1;cursor:pointer}
 .chips li,.tag{font-family:var(--mono);font-size:.85em}
 .ide{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-family:var(--mono);margin-top:12px}
+.ide+.ide{margin-top:16px}
+.ide>summary{list-style:none;cursor:pointer}.ide>summary::-webkit-details-marker{display:none}
+.ide-top::after{content:"▾";margin-left:auto;color:var(--acc)}.ide:not([open])>.ide-top::after{content:"▸"}
 .ide-top{display:flex;align-items:center;gap:12px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:.8rem;color:var(--muted)}
 .dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:#ff5f56}.dots i:nth-child(2){background:#ffbd2e}.dots i:nth-child(3){background:#27c93f}
 .tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--line)}
@@ -73,6 +76,18 @@ dialog h3{margin:0 0 6px;font-size:1.4rem;overflow-wrap:anywhere}
 .boot::after{content:"▍";animation:cur 1s steps(1) infinite;margin-left:4px}
 .status{display:flex;flex-wrap:wrap;gap:4px 14px;padding:6px 12px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted)}
 .status .on{color:#27c93f}
+.glass>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between}
+.glass>summary::-webkit-details-marker{display:none}.glass>summary h2{margin:0}
+.glass>summary::after{content:"▸";color:var(--acc)}.glass[open]>summary::after{content:"▾"}.glass[open]>summary{margin-bottom:12px}
+.glass>summary:focus-visible{outline:3px solid var(--acc);outline-offset:4px;border-radius:6px}
+.verse{margin:0 0 16px;padding:12px 16px;font-size:.92rem}
+.cvw{display:flex;height:clamp(360px,60vh,600px)}
+.tree{flex:0 0 38%;max-width:240px;overflow:auto;border-right:1px solid var(--line);padding:6px;font-size:.8rem;color:var(--muted)}
+.fi{display:block;width:100%;text-align:left;font:inherit;background:transparent;color:var(--ink);border:0;padding:4px 6px;border-radius:6px;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fi:hover{background:var(--glass)}
+.src{flex:1;min-width:0;display:flex;overflow:auto;font-size:.78rem;line-height:1.5}
+.gut{margin:0;padding:8px;text-align:right;color:var(--muted);user-select:none;position:sticky;left:0;background:var(--glass)}
+.cd{margin:0;padding:8px 12px;white-space:pre}
 .dica{font-size:.82rem;color:var(--muted);margin:10px 0 0}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 .btn.sec{background:var(--glass);color:var(--ink);border:1px solid var(--acc);box-shadow:none}
@@ -91,6 +106,10 @@ footer a{color:var(--acc);font-weight:700}
 <svg id="sky" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
 <main>
   <div class="clock"><time id="clk"></time></div>
+  <section class="glass verse" aria-label="Versículo">
+    <blockquote id="vTxt"></blockquote>
+    <cite id="vRef"></cite>
+  </section>
   <h1>Ryan</h1>
   <div class="pills">
     <button class="pill" data-k="ins" aria-expanded="false" aria-controls="info">Inspetor da qualidade</button>
@@ -100,15 +119,15 @@ footer a{color:var(--acc);font-weight:700}
   <p class="glass" id="info" hidden style="margin:0 0 14px"></p>
   <a class="btn" href="calculadora.html">Abrir a calculadora</a>
 
-  <section class="glass">
-    <h2>Sobre mim</h2>
+  <details class="glass sobre">
+    <summary><h2>Sobre mim</h2></summary>
     <p>Trabalho como inspetor da qualidade na Rodrigues Colchões, onde confiro se cada produto sai dentro do padrão. Esse olhar para os detalhes eu levo para a programação: gosto de código que funciona e que dá para entender.</p>
     <p>Sou técnico em eletrotécnica, tenho conhecimento em comandos elétricos e relatórios, e curso Análise e Desenvolvimento de Sistemas online. Crio projetos em C#, HTML e CSS.</p>
-  </section>
+  </details>
 
   <section class="glass">
     <h2>Conhecimentos</h2>
-    <ul class="chips"><li>C#</li><li>HTML</li><li>CSS</li><li>Comandos elétricos</li><li>Relatórios</li><li>Controle de qualidade</li><li>Inteligência artificial (IA)</li></ul>
+    <ul class="chips"><li>C#</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Next.js</li><li>Firebase</li><li>Vercel</li><li>Git e GitHub</li><li>Inteligência artificial (IA)</li><li>Comandos elétricos</li><li>Relatórios</li><li>Controle de qualidade</li></ul>
   </section>
 
   <section class="glass">
@@ -122,14 +141,8 @@ footer a{color:var(--acc);font-weight:700}
 
   <section class="glass" id="live">
     <h2>rodando agora</h2>
-    <p>Apps no ar, funcionando de verdade. O código de cada um está no GitHub.</p>
-    <div class="ide" role="group" aria-label="Projetos rodando">
-      <div class="ide-top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>ryan@portfolio:~/projetos$ npm run dev</span></div>
-      <div class="tabs" role="tablist" id="tabs"></div>
-      <div class="bar"><span class="url" id="url"></span><a class="mini" id="abrir" target="_blank" rel="noopener">Abrir ↗</a><a class="mini" id="cod" target="_blank" rel="noopener">&lt;/&gt; Código</a><button class="mini" id="rec" aria-label="Recarregar">↻</button></div>
-      <div class="view" id="view"><div class="boot" id="espera">&gt; aguardando…</div></div>
-      <div class="status" id="status"></div>
-    </div>
+    <p>Cada app tem a sua janela: veja o site funcionando ou leia o código.</p>
+    <div id="janelas"></div>
     <p class="dica">Não apareceu aqui? Alguns apps bloqueiam moldura ou o login dentro dela. Use Abrir ↗.</p>
   </section>
 
@@ -150,10 +163,7 @@ footer a{color:var(--acc);font-weight:700}
     </div>
   </section>
 
-  <section class="glass verse" aria-label="Versículo">
-    <blockquote id="vTxt"></blockquote>
-    <cite id="vRef"></cite>
-  </section>
+  
 
   <footer>Ryan · Portfólio</footer>
 </main>
@@ -214,39 +224,61 @@ fetch("https://api.github.com/users/ryan852123/repos?per_page=100&sort=pushed")
   })
   .catch(function(){gm.innerHTML="Não consegui carregar os repositórios agora. Veja todos no <a href='https://github.com/ryan852123' target='_blank' rel='noopener'>GitHub</a>."});
 
-// vitrine: apps rodando em abas
+// vitrine: uma janela por app, com modo Site e modo Código
 var APPS=[
- {nome:"calculadora.html",vis:"ryan852123.github.io/calculadora.html",url:"calculadora.html",git:"https://github.com/ryan852123/ryan852123.github.io/blob/main/calculadora.html",stack:["HTML","CSS","JavaScript","PWA offline"]},
- {nome:"igreja · ni3-app",vis:"ni3-app.vercel.app",url:"https://ni3-app.vercel.app/",git:"https://github.com/ryan852123/ni3-app",stack:["Next.js","Firebase","Vercel"]},
- {nome:"pastor · /Alexandre",vis:"ni3-app.vercel.app/Alexandre",url:"https://ni3-app.vercel.app/Alexandre",git:"https://github.com/ryan852123/ni3-app",stack:["Next.js","Firebase","Vercel"]}
+ {nome:"calculadora.html",vis:"ryan852123.github.io/calculadora.html",url:"calculadora.html",repo:"ryan852123/ryan852123.github.io",arq:"calculadora.html",stack:["HTML","CSS","JavaScript","PWA offline"]},
+ {nome:"igreja · ni3-app",vis:"ni3-app.vercel.app",url:"https://ni3-app.vercel.app/",repo:"ryan852123/ni3-app",stack:["Next.js","Firebase","Vercel"]},
+ {nome:"pastor · /Alexandre",vis:"ni3-app.vercel.app/Alexandre",url:"https://ni3-app.vercel.app/Alexandre",repo:"ryan852123/ni3-app",stack:["Next.js","Firebase","Vercel"]}
 ];
-var tabsEl=document.getElementById("tabs"),viewEl=document.getElementById("view"),panes=[],cur=-1;
-APPS.forEach(function(a,i){
-  var b=document.createElement("button");b.className="tab";b.setAttribute("role","tab");b.setAttribute("aria-selected","false");b.textContent=a.nome;
-  b.onclick=function(){abre(i,false)};
-  b.onkeydown=function(e){if(e.key==="ArrowRight")abre((i+1)%APPS.length,true);else if(e.key==="ArrowLeft")abre((i+APPS.length-1)%APPS.length,true)};
-  tabsEl.appendChild(b);a.btn=b});
-function abre(i,foco){
-  var a=APPS[i],esp=document.getElementById("espera");cur=i;esp.hidden=true;
-  APPS.forEach(function(x,j){x.btn.setAttribute("aria-selected",j===i?"true":"false");x.btn.tabIndex=j===i?0:-1;if(panes[j])panes[j].hidden=j!==i});
-  if(!panes[i]){
-    var p=document.createElement("div"),bt=document.createElement("div"),f=document.createElement("iframe");
-    p.className="pane";p.setAttribute("role","tabpanel");bt.className="boot";bt.textContent="> iniciando "+a.nome+"…";
-    f.title=a.nome;f.allow="clipboard-write; fullscreen";f.onload=function(){bt.hidden=true};f.src=a.url;
-    p.appendChild(f);p.appendChild(bt);viewEl.appendChild(p);panes[i]=p}
-  document.getElementById("url").textContent=a.vis;
-  document.getElementById("abrir").href=a.url;document.getElementById("cod").href=a.git;
-  var st=document.getElementById("status");st.innerHTML="";
-  ["● online"].concat(a.stack,["branch: main"]).forEach(function(s,k){var e=document.createElement("span");e.textContent=s;if(!k)e.className="on";st.appendChild(e)});
-  if(foco)a.btn.focus()}
-document.getElementById("rec").onclick=function(){if(cur<0)return;var p=panes[cur];p.querySelector(".boot").hidden=false;p.querySelector("iframe").src=APPS[cur].url};
-if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();abre(0,false)}},{rootMargin:"200px"});io.observe(document.getElementById("live"))}
-else abre(0,false);
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function codigo(a,box){
+  if(box.dataset.ok)return;box.dataset.ok="1";
+  var tree=el("div","tree"),src=el("div","src"),gut=el("pre","gut"),cd=el("pre","cd");
+  src.appendChild(gut);src.appendChild(cd);box.appendChild(tree);box.appendChild(src);
+  function mostra(it){
+    cd.textContent="carregando…";gut.textContent="";
+    if(it.size>300000){cd.textContent="// arquivo grande ("+Math.round(it.size/1024)+" KB). Veja no GitHub.";return}
+    fetch(it.download_url).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(x){
+      var L=x.split("\n"),n=L.length,cut=n>400;if(cut)L=L.slice(0,400);
+      cd.textContent=L.join("\n")+(cut?"\n// … mais "+(n-400)+" linhas no GitHub":"");
+      gut.textContent=L.map(function(_,i){return i+1}).join("\n")}).catch(function(){cd.textContent="// não consegui carregar este arquivo."})}
+  function lista(dir){
+    tree.textContent="carregando…";
+    fetch("https://api.github.com/repos/"+a.repo+"/contents/"+dir+"?ref=main").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(its){
+      tree.textContent="";
+      if(dir){var up=el("button","fi","↰ ..");up.onclick=function(){lista(dir.split("/").slice(0,-1).join("/"))};tree.appendChild(up)}
+      its.sort(function(x,y){return (x.type==="dir"?0:1)-(y.type==="dir"?0:1)||x.name.localeCompare(y.name)}).forEach(function(it){
+        var b=el("button","fi",(it.type==="dir"?"▸ ":"· ")+it.name);
+        b.onclick=function(){if(it.type==="dir")lista(it.path);else mostra(it)};tree.appendChild(b);
+        if(!dir&&it.name==="README.md")mostra(it)})
+    }).catch(function(){tree.textContent="// repositório privado ou indisponível. Use o botão GitHub."})}
+  if(a.arq){tree.hidden=true;mostra({size:0,download_url:"https://raw.githubusercontent.com/"+a.repo+"/main/"+a.arq})}
+  else lista("")}
+function janela(a){
+  var d=el("details","ide"),sm=el("summary","ide-top"),dots=el("span","dots"),modes=el("div","tabs"),bS=el("button","tab","Site"),bC=el("button","tab","Código"),
+      bar=el("div","bar"),url=el("span","url",a.vis),ab=el("a","mini","Abrir ↗"),gh=el("a","mini","</> GitHub"),rec=el("button","mini","↻"),
+      vs=el("div","view"),vc=el("div","cvw"),st=el("div","status"),f=null,bt=null;
+  d.open=true;dots.setAttribute("aria-hidden","true");dots.innerHTML="<i></i><i></i><i></i>";sm.appendChild(dots);sm.appendChild(el("span","",a.nome));d.appendChild(sm);
+  modes.setAttribute("role","tablist");[bS,bC].forEach(function(b){b.setAttribute("role","tab");modes.appendChild(b)});d.appendChild(modes);
+  ab.href=a.url;ab.target="_blank";ab.rel="noopener";gh.href="https://github.com/"+a.repo+(a.arq?"/blob/main/"+a.arq:"");gh.target="_blank";gh.rel="noopener";rec.setAttribute("aria-label","Recarregar");
+  [url,ab,gh,rec].forEach(function(x){bar.appendChild(x)});d.appendChild(bar);
+  vc.hidden=true;d.appendChild(vs);d.appendChild(vc);
+  ["● online"].concat(a.stack,["branch: main"]).forEach(function(s,k){st.appendChild(el("span",k?"":"on",s))});d.appendChild(st);
+  function carrega(){if(f)return;f=document.createElement("iframe");bt=el("div","boot","> iniciando "+a.nome+"…");
+    f.title=a.nome;f.allow="clipboard-write; fullscreen";f.onload=function(){bt.hidden=true};f.src=a.url;vs.appendChild(f);vs.appendChild(bt)}
+  function modo(c){bS.setAttribute("aria-selected",c?"false":"true");bC.setAttribute("aria-selected",c?"true":"false");
+    vs.hidden=!!c;vc.hidden=!c;url.hidden=rec.hidden=!!c;if(c)codigo(a,vc);else carrega()}
+  bS.onclick=function(){modo(false)};bC.onclick=function(){modo(true)};
+  rec.onclick=function(){if(f){bt.hidden=false;f.src=a.url}};
+  bS.setAttribute("aria-selected","true");bC.setAttribute("aria-selected","false");
+  if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();if(!vs.hidden)carrega()}},{rootMargin:"200px"});io.observe(d)}else carrega();
+  return d}
+APPS.forEach(function(a){document.getElementById("janelas").appendChild(janela(a))});
 
 // pílulas: textos escondidos até tocar
 var TX={
   ins:"Trabalho como inspetor da qualidade na Rodrigues Colchões, conferindo se cada produto sai dentro do padrão e registrando os resultados em relatórios.",
-  prog:"Programo em C#, HTML e CSS e estudo Análise e Desenvolvimento de Sistemas. Gosto de criar ferramentas que resolvem problemas do dia a dia, como a calculadora aqui do site.",
+  prog:"Programo em C#, HTML, CSS e JavaScript, publico apps com Next.js, Firebase e Vercel e estudo Análise e Desenvolvimento de Sistemas. Gosto de criar ferramentas que resolvem problemas do dia a dia, como a calculadora e o app da igreja aqui do site.",
   ia:"Uso inteligência artificial para criar e agilizar meus projetos."
 };
 var pills=document.querySelectorAll(".pill"),info=document.getElementById("info");
