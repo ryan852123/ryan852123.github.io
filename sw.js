@@ -1,6 +1,6 @@
 // Deixa a calculadora funcionar sem internet.
 // Sempre tenta a rede primeiro (para pegar atualizações) e usa a cópia guardada se estiver offline.
-var V="calc-v1",ARQ=["calculadora.html","manifest.webmanifest","icone-192.png","icone-512.png"];
+var V="calc-v2",ARQ=["calculadora.html","manifest.webmanifest"];
 self.addEventListener("install",function(e){
   e.waitUntil(caches.open(V).then(function(c){return c.addAll(ARQ)}).then(function(){return self.skipWaiting()}));
 });
