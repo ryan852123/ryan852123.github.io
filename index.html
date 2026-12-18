@@ -149,6 +149,7 @@ footer a{color:var(--acc);font-weight:700}
   </div>
   <p class="glass" id="info" hidden style="margin:0 0 14px"></p>
   <a class="btn" href="calculadora.html">Abrir a calculadora</a>
+  <a class="btn sec" href="https://ryanjosue.com/montagemcolchao">Montagem de colchão</a>
 
   <details class="glass sobre">
     <summary><h2>Sobre mim</h2></summary>
@@ -186,6 +187,13 @@ footer a{color:var(--acc);font-weight:700}
         <dt>solução</dt><dd>Calculadora com molas, espuma, madeira e tecidos que gera um relatório para imprimir dizendo por que deu aquele peso. Inclui triângulo e densidade, e funciona offline como app.</dd></dl>
         <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>PWA</li></ul>
         <a class="mini" href="calculadora.html">Abrir a calculadora</a>
+      </article>
+      <article class="case">
+        <h3>Montagem de colchão</h3>
+        <dl><dt>problema</dt><dd>Na linha de produção, montar o colchão certo exige conferir várias peças e medidas, e é fácil errar um detalhe sem um passo a passo à mão.</dd>
+        <dt>solução</dt><dd>Página própria para a montagem do colchão, feita com o olhar de quem inspeciona o produto no fim da linha. Abre direto do site, no celular ou no computador, e vive no mesmo endereço do portfólio.</dd></dl>
+        <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        <a class="mini" href="https://ryanjosue.com/montagemcolchao">Abrir a montagem</a>
       </article>
       <article class="case">
         <h3>Apps para igreja e escola</h3>
@@ -250,6 +258,7 @@ footer a{color:var(--acc);font-weight:700}
 })();
 var OCULTOS=[]; // nomes de repositórios públicos que você não quer mostrar, ex.: ["teste","antigo"]
 var P=[["Calculadora","App","Calculadora de triângulo, densidade, colchão e básica, com relatório para imprimir. Abre direto aqui no site.","calculadora.html","Abrir a calculadora"],
+ ["Montagem de colchão","App","Página dedicada à montagem de colchão, ligada à calculadora de peso e feita a partir do dia a dia da fábrica. Abre direto, sem passar por esta janela.","https://ryanjosue.com/montagemcolchao","Abrir a montagem",true],
  ["Planta da fábrica","App","Mapa da fábrica com a localização das máquinas, que podem ser movidas e nomeadas. O acesso é só com login Google, para quem foi liberado.","planta.html","Abrir a planta"]];
 var g=document.getElementById("grid"),d=document.getElementById("dlg"),gm=document.getElementById("gmsg");
 function desenhaProjetos(){
@@ -261,6 +270,7 @@ function desenhaProjetos(){
     b.querySelector("b").textContent=p[0];
     b.querySelector(".tag").textContent=p[1];
     b.onclick=function(){
+      if(p[5]){location.href=p[3];return}
       document.getElementById("dt").textContent=p[0];
       document.getElementById("dtag").textContent=p[1];
       document.getElementById("dd").textContent=p[2];
