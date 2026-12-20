@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Planta da fábrica</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1d38'/%3E%3Cpath d='M17 20l16 12-16 12' fill='none' stroke='%235ce1ff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M37 46h14' stroke='%235ce1ff' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 :root{--bg:#eef2f5;--bar:#ffffff;--ink:#0d1a31;--muted:#3b4c68;--acc:#0a7ea4;--line:#c9d3de;--btn:#0d1a31;--btn-ink:#fff;
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
@@ -54,8 +53,20 @@ dialog p{margin:0 0 10px;font-size:.9rem;color:var(--muted)}
 dialog input{width:100%}
 .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
 #dlgN{background:transparent;color:var(--ink);border:1px solid var(--line)}
-#dH{border:1px solid var(--line);border-radius:12px;background:var(--bar);color:var(--ink);padding:16px;width:min(520px,92vw)}
-#dHl li{padding:6px 0;border-bottom:1px solid var(--line);font-size:.88rem}#dHl small{color:var(--muted)}
+#dlgH{width:min(520px,94vw)}
+#bar3{display:flex;gap:8px;padding:6px 10px;background:var(--bar);border-bottom:1px solid var(--line);overflow-x:auto;flex:none}
+#c3{position:absolute;inset:0;width:100%;height:100%;touch-action:none;background:linear-gradient(#6fb0e4,#cfe8f7 62%)}
+#lab3{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.l3{position:absolute;left:0;top:0;background:rgba(13,26,49,.88);color:#fff;font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:8px;white-space:nowrap;will-change:transform}
+#joy{position:absolute;left:18px;bottom:18px;width:110px;height:110px;border-radius:50%;background:rgba(13,26,49,.25);border:2px solid rgba(255,255,255,.65);touch-action:none;z-index:2}
+#knob{position:absolute;left:35px;top:35px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.9);pointer-events:none}
+body.v3d #cv,body.v3d #leg,body.v3d #bEdit,body.v3d #bLin,body.v3d #bMed,body.v3d #dock{display:none!important}
+.lay{flex-direction:row;align-items:center;gap:8px;font-size:.85rem;color:var(--ink)}
+.lay i{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid var(--line)}
+#hL{max-height:55vh;overflow:auto;display:grid;gap:10px}
+.hi{border-left:3px solid var(--acc);padding-left:10px;font-size:.85rem}
+.hi b{display:block;font-size:.75rem;color:var(--muted)}
+.hi button{margin-top:4px}
 #stage{position:relative;flex:1;min-height:0}
 #cv{position:absolute;inset:0;touch-action:none;display:block}
 #msg{position:absolute;left:10px;right:10px;top:10px;background:var(--bar);border:1px solid var(--acc);border-radius:10px;padding:10px 12px;display:none}
@@ -76,17 +87,21 @@ dialog input{width:100%}
   <button id="bEdit" hidden>Editar</button>
   <button id="bLin" hidden>Editar linhas</button>
   <button id="bMed" hidden>Medir</button>
+  <button id="b3d" hidden>Ver em 3D</button>
   <button id="bVenc" hidden>Vencimentos</button>
   <button id="bAlc" hidden>Alcance</button>
   <button id="bOpen">Abrir arquivo</button>
   <button id="bSend" hidden>Enviar planta</button>
-  <button id="bHist" hidden>Histórico</button>
   <button id="bCsv" hidden>Relatório CSV</button>
-  <button id="bDxf">Pontos em DXF</button>
-  <button id="bFull">Planta completa DXF</button>
+  <button id="bAtiv" hidden>Atividade</button>
+  <button id="bMig" hidden>Migrar dados</button>
+  <button id="bDxf">Exportar DXF</button>
   <button id="bJson">Backup JSON</button>
 </header>
-<div id="stage"><canvas id="cv"></canvas><div id="leg" hidden></div><div id="toast" hidden role="status"><span id="toastT"></span><button id="toastB"></button></div><div id="msg" role="status"></div></div>
+<div id="bar3" hidden>
+  <button id="h3m">Andar</button><button id="h3c">Camadas</button><button id="h3h">Paredes: 3 m</button><button id="h3x">Voltar ao 2D</button>
+</div>
+<div id="stage"><canvas id="cv"></canvas><canvas id="c3" hidden></canvas><div id="lab3"></div><div id="joy" hidden><div id="knob"></div></div><div id="leg" hidden></div><div id="toast" hidden role="status"><span id="toastT"></span><button id="toastB"></button></div><div id="msg" role="status"></div></div>
 <nav id="dock" hidden aria-label="Ferramentas">
   <div class="grp" id="gCtx" hidden>
     <button class="tb ok" id="tOk"><i>✓</i><span>Concluir</span></button>
@@ -125,6 +140,7 @@ dialog input{width:100%}
   <input id="nome" placeholder="Nome" aria-label="Nome">
   <button id="bDel">Excluir</button>
   <button id="bOk">Fechar</button>
+  <button class="mini" id="bHist" hidden>Histórico</button>
   <div id="det" hidden>
     <label class="f" id="fVal"><span id="lVal">Validade</span><input type="date" id="iVal"></label>
     <label class="f" id="fUlt"><span id="lUlt">Última inspeção</span><input type="date" id="iUlt"></label>
@@ -142,6 +158,10 @@ dialog input{width:100%}
   </div>
 </div>
 <input type="file" id="fil" accept=".dxf,.bin,.json" hidden>
+<dialog id="dlgH" aria-labelledby="hT">
+  <h3 id="hT"></h3><div id="hL"></div>
+  <div class="acts"><button type="button" id="hX">Fechar</button></div>
+</dialog>
 <dialog id="dlg" aria-labelledby="dlgT">
   <form method="dialog" id="dlgF">
     <h3 id="dlgT"></h3><p id="dlgP" hidden></p>
@@ -150,11 +170,6 @@ dialog input{width:100%}
   </form>
 </dialog>
 
-<dialog id="dH" aria-label="Histórico de alterações">
-  <h3 style="margin-top:0">Últimas alterações</h3>
-  <ul id="dHl" style="list-style:none;margin:0;padding:0;max-height:55vh;overflow:auto"></ul>
-  <div class="acts"><button type="button" id="dHx">Fechar</button></div>
-</dialog>
 <script>
 // Configuração do Firebase (pública por natureza; a segurança está nas regras do Firestore). Use null para o modo local.
 var FIREBASE={apiKey:"AIzaSyDhep4vqCM__2NGqiQKsa9ju4LEPJ9v_kQ",authDomain:"mecanica-e41e7.firebaseapp.com",projectId:"mecanica-e41e7",storageBucket:"mecanica-e41e7.firebasestorage.app",messagingSenderId:"1025308484975",appId:"1:1025308484975:web:6dcc3285c40496ba31f49a"};
@@ -191,34 +206,21 @@ function parseDXF(t,mk){
   return {paths:P,texts:T,b:b,raw:Rw};
 }
 function ins(r,x,y){return x>=r[0]&&x<=r[2]&&y>=r[1]&&y<=r[3]}
-function aplica(ops,a,b,c,e){
-  for(var i=0;i<ops.length;i++){var o=ops[i];
-    if(ins(o.r,a,b)&&ins(o.r,c,e)){if(o.x)return null;a+=o.dx;b+=o.dy;c+=o.dx;e+=o.dy}}
-  return [a,b,c,e]}
-function lerGrupos(buf,fn){
-  var dv=new DataView(buf),hl=dv.getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,hl))),o=4+hl,q=h.q;
-  h.groups.forEach(function(g){var lens=new Uint32Array(buf,o,g.n);o+=4*g.n;var pts=new Int32Array(buf,o,g.p*2);o+=8*g.p;fn(g,lens,pts,q)});
-  return h}
-function parseBIN(buf,mk,ops,box){
-  var P={},cnt=0,nd=ops&&ops.length,hp=box?mk():null;
-  var h=lerGrupos(buf,function(g,lens,pts,q){
-    var p=mk(),k=0,i,j,px,py;
-    for(i=0;i<g.n;i++)for(j=0;j<lens[i];j++,k+=2){var x=pts[k]/q,y=pts[k+1]/q;
+function oculto(d,a,b,c,e){for(var i=0;i<d.length;i++){var r=d[i];if(ins(r,a,b)&&ins(r,c,e))return true}return false}
+function parseBIN(buf,mk,del,box){
+  var dv=new DataView(buf),hl=dv.getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,hl))),o=4+hl,P={},q=h.q,ext={},cnt=0,nd=del&&del.length;
+  h.groups.forEach(function(g){
+    var lens=new Uint32Array(buf,o,g.n);o+=4*g.n;var pts=new Int32Array(buf,o,g.p*2);o+=8*g.p;
+    var p=mk(),k=0,i,j,px,py,pen;
+    for(i=0;i<g.n;i++){pen=false;for(j=0;j<lens[i];j++,k+=2){var x=pts[k]/q,y=pts[k+1]/q;
       if(!box&&!nd)j?p.lineTo(x,y):p.moveTo(x,y);
-      else if(j){var sg=nd?aplica(ops,px,py,x,y):[px,py,x,y];
-        if(sg){if(box){if(ins(box,sg[0],sg[1])&&ins(box,sg[2],sg[3])){hp.moveTo(sg[0],sg[1]);hp.lineTo(sg[2],sg[3]);cnt++}}
-          else{p.moveTo(sg[0],sg[1]);p.lineTo(sg[2],sg[3])}}}
-      px=x;py=y}
+      else if(j){var hid=nd&&oculto(del,px,py,x,y);
+        if(box){if(!hid&&ins(box,px,py)&&ins(box,x,y)){(ext[g.c]||(ext[g.c]=[])).push(px,py,x,y);cnt++}}
+        else if(!hid){if(!pen)p.moveTo(px,py);p.lineTo(x,y);pen=true}else pen=false}
+      px=x;py=y}}
     P[g.c]=p});
-  return {paths:P,texts:h.texts,b:h.bounds,buf:buf,hp:hp,n:cnt};
+  return {paths:P,texts:h.texts,b:h.bounds,buf:buf,ext:ext,n:cnt};
 }
-function eachSeg(buf,ops,fn){
-  var nd=ops&&ops.length;
-  return lerGrupos(buf,function(g,lens,pts,q){
-    var k=0,i,j,px,py;
-    for(i=0;i<g.n;i++)for(j=0;j<lens[i];j++,k+=2){var x=pts[k]/q,y=pts[k+1]/q;
-      if(j){var sg=nd?aplica(ops,px,py,x,y):[px,py,x,y];if(sg)fn(g.c,sg[0],sg[1],sg[2],sg[3])}
-      px=x;py=y}})}
 function toBIN(d){
   var cs=Object.keys(d.raw),hb=new TextEncoder().encode(JSON.stringify({q:100,bounds:d.b,texts:d.texts,groups:cs.map(function(c){return {c:c,n:d.raw[c].lens.length,p:d.raw[c].pts.length/2}})})),
       hl=Math.ceil(hb.length/4)*4,tot=4+hl;
@@ -242,7 +244,7 @@ var TIPOS={
  man:{n:"Mangueira",a:"sesmt",c:"#7b2cbf",s:"Mg",y:"MANGUEIRAS",dt:1,al:1,lv:"Validade do teste hidrostático",lu:"Último teste",la:"Comprimento (m)"},
  sai:{n:"Saída de emergência",a:"sesmt",c:"#2a9d4a",s:"S",y:"SAIDAS"},
  pe:{n:"Ponto de encontro",a:"sesmt",c:"#0f766e",s:"P",y:"PONTOS_ENCONTRO"}};
-var dicas={sel:"Arraste para selecionar uma área, ou toque numa linha desenhada. Com uma linha escolhida, arraste os quadradinhos para mexer nos cantos.",mov:"Com algo selecionado, arraste para mover.",lin:"Toque para marcar os pontos. O ímã gruda nos cantos; Reto trava em 0° e 90°. Medida exata digita o comprimento.",ret:"Arraste de um canto ao outro. O tamanho aparece enquanto você arrasta.",cir:"Arraste do centro até a borda. O raio aparece enquanto você arrasta.",med:"Toque nos pontos para medir. Cada trecho mostra a distância e o total soma tudo. Cancelar limpa.",esc:"Toque nas duas pontas de algo que você sabe o tamanho (uma porta de 0,9 m, por exemplo) e digite os metros."};
+var dicas={sel:"Arraste para selecionar uma área, ou toque numa linha desenhada. Com uma linha escolhida, arraste os quadradinhos para mexer nos cantos.",mov:"Com algo selecionado, arraste para mover.",lin:"Toque para marcar os pontos. O ímã gruda nos cantos; Reto trava em 0° e 90°. Medida exata digita o comprimento.",ret:"Arraste de um canto ao outro. O tamanho aparece enquanto você arrasta.",cir:"Arraste do centro até a borda. O raio aparece enquanto você arrasta.",med:"Toque nos pontos para medir. Cada trecho mostra a distância e o total soma tudo. Cancelar limpa.",esc:"Toque nas duas pontas de algo cujo tamanho você conhece (uma porta de 0,9 m, por exemplo) e digite os metros."};
 function mk(){return new Path2D()}
 function avisoTemp(t){aviso(t);setTimeout(function(){if($("msg").textContent===t)aviso("")},4000)}
 function aviso(t){var m=$("msg");m.textContent=t||"";m.style.display=t?"block":"none"}
@@ -271,6 +273,7 @@ function renderBase(){
 }
 function later(){clearTimeout(tm);tm=setTimeout(renderBase,160)}
 function draw(){
+  if(v3.on){v3.dirty=1;return}
   cx.setTransform(1,0,0,1,0,0);cx.fillStyle="#fff";cx.fillRect(0,0,cv.width,cv.height);
   if(base){var k=V.s/base.s;cx.setTransform(k,0,0,k,DPR*(V.x-k*base.x),DPR*(V.y-k*base.y));cx.drawImage(base.c,0,0)}
   drawED();drawAlc();
@@ -288,10 +291,10 @@ function draw(){
       cx.fillStyle="#fff";cx.textAlign="center";cx.fillText(rt(m),p[0],by+11);cx.textAlign="left"}
   });
 }
-function usar(d){D=d;base=null;fitView();if(opsAll().length)refazBase();else renderBase();aviso("");ui()}
+function usar(d){D=d;base=null;fitView();if(ED.del.length)refazBase();else renderBase();aviso("");ui()}
 
 // diálogos, avisos e estado de salvamento
-var ckey="",vE=0,vM=0,dE=false,dM=false,errSv=false,tt,Mb={},migrando=false,selR=null,selP=null,selN=0,podeBaixar=true;
+var ckey="",vE=0,vM=0,dE=false,dM=false,errSv=false,tt;
 function dialogo(t,msg,rot,val,ok,dec){
   var d=$("dlg"),i=$("dlgI");
   if(d.open)return Promise.resolve(null);
@@ -312,7 +315,7 @@ function sv(){
   else if(dE||dM){t=navigator.onLine===false?"Sem conexão · enviará ao voltar":"Salvando…";c="wait"}
   else{t=DB?"Salvo":"Salvo neste aparelho";c="ok"}
   e.textContent=t;e.className=c}
-window.addEventListener("online",sv);window.addEventListener("offline",sv);
+window.addEventListener("online",function(){sv();if(dM)save();if(dE)saveED()});window.addEventListener("offline",sv);
 window.addEventListener("beforeunload",function(e){if(dE||dM){e.preventDefault();e.returnValue=""}});
 
 // edição de pontos
@@ -464,7 +467,7 @@ function voltaPonto(){
   if(tool==="lin")cur.splice(-2,2);else mp.pop();
   if(tool==="med"&&mp.length)medidaMsg();else if(tool==="med")aviso(dicas.med);
   ui();draw()}
-function cancela(){cur=[];mp=[];box=null;shp=null;limpaSel();hw=null;sn=null;if(tool==="med"||tool==="esc")aviso(dicas[tool]);ui();draw()}
+function cancela(){cur=[];mp=[];box=null;shp=null;selE={};hw=null;sn=null;if(tool==="med"||tool==="esc")aviso(dicas[tool]);ui();draw()}
 
 // edição de linhas
 function js(){return JSON.stringify(ED,function(k,v){return k==="P"?undefined:v})}
@@ -477,7 +480,6 @@ function drawED(){
   ED.add.forEach(function(it,i){var on=selE[i];cx.strokeStyle=on?"#e4572e":it.c;cx.lineWidth=(on?2.4:1.4)/V.s;
     if(!it.P)it.P=pathDe(it);
     if(on&&off){cx.save();cx.translate(off[0],off[1]);cx.stroke(it.P);cx.restore()}else cx.stroke(it.P)});
-  if(selP){cx.strokeStyle="#e4572e";cx.lineWidth=2/V.s;if(off){cx.save();cx.translate(off[0],off[1]);cx.stroke(selP);cx.restore()}else cx.stroke(selP)}
   cx.strokeStyle="#e4572e";cx.lineWidth=1.6/V.s;
   if(cur.length){cx.beginPath();cx.moveTo(cur[0],cur[1]);for(var i=2;i<cur.length;i+=2)cx.lineTo(cur[i],cur[i+1]);
     if(hw)cx.lineTo(hw[0],hw[1]);cx.stroke()}
@@ -498,16 +500,18 @@ function hist(){return JSON.stringify({e:ED,m:M},function(k,v){return k==="P"?un
 function snap(){pilha.push(hist());if(pilha.length>30)pilha.shift();pilhaR=[];ckey=""}
 function snapC(k){if(ckey!==k){snap();ckey=k}}
 function saveED(){
-  var j=js();if(j.length>900000){aviso("Edições grandes demais para salvar. Desfaça ou apague algo.");draw();return}
-  if(DB){var my=++vE;dE=true;sv();clearTimeout(se);se=setTimeout(function(){DB.setDoc(DB.doc(DB.fs,"planta","edicoes"),{j:j,em:Date.now(),por:eu}).then(function(){if(my===vE)dE=false;errSv=false;sv()}).catch(function(){errSv=true;sv();aviso("Sem permissão para salvar as linhas.")})},400)}
+  var j=js();if(j.length>(DB?8e6:4e6)){aviso("Edições grandes demais para salvar. Desfaça ou apague algo.");draw();return}
+  if(DB){
+    if(j===edLast){dE=false;sv();draw();return}
+    var my=++vE;dE=true;sv();clearTimeout(se);se=setTimeout(function(){gravaED(j,my)},400)}
   else try{localStorage.setItem("planta_edicoes",j)}catch(e){}
   draw()}
-function refazBase(){if(!D)return;if(!D.buf)D.buf=toBIN(D);D.paths=parseBIN(D.buf,mk,opsAll()).paths;renderBase()}
-function aplicaED(a){a.del=a.del||[];a.add=a.add||[];a.ops=a.ops||[];var m=JSON.stringify([a.del,a.ops])!==JSON.stringify([ED.del,ED.ops||[]]);ED=a;limpaSel();if(m&&D)refazBase();else draw()}
+function refazBase(){if(!D)return;if(!D.buf)D.buf=toBIN(D);D.paths=parseBIN(D.buf,mk,ED.del).paths;renderBase()}
+function aplicaED(a){a.del=a.del||[];a.add=a.add||[];var m=JSON.stringify(a.del)!==JSON.stringify(ED.del);ED=a;selE={};if(m&&D)refazBase();else draw()}
 function restaura(a){
   var e=a.e;e.del=e.del||[];e.add=e.add||[];
-  var m=JSON.stringify([e.del,e.ops||[]])!==JSON.stringify([ED.del,ED.ops||[]]);
-  ED=e;M=a.m||[];limpaSel();sel=null;ckey="";
+  var m=JSON.stringify(e.del)!==JSON.stringify(ED.del);
+  ED=e;M=a.m||[];selE={};sel=null;ckey="";
   if(m)refazBase();saveED();save();lista();ui();draw()}
 function desfazer(){if(!pilha.length){avisoTemp("Nada para desfazer.");return}pilhaR.push(hist());restaura(JSON.parse(pilha.pop()));toast("Desfeito","Refazer",refazer)}
 function refazer(){if(!pilhaR.length){avisoTemp("Nada para refazer.");return}pilha.push(hist());restaura(JSON.parse(pilhaR.pop()));toast("Refeito","Desfazer",desfazer)}
@@ -516,21 +520,21 @@ function formaPts(t,q){
   if(t==="ret"){if(Math.abs(x2-x1)<.01||Math.abs(y2-y1)<.01)return null;return [x1,y1,x2,y1,x2,y2,x1,y2,x1,y1].map(r2)}
   var r=Math.hypot(x2-x1,y2-y1);if(r<.01)return null;
   for(i=0;i<=48;i++)p.push(r2(x1+r*Math.cos(i*Math.PI/24)),r2(y1+r*Math.sin(i*Math.PI/24)));return p}
-function nsel(){return Object.keys(selE).length+(selR?1:0)}
-function limpaSel(){selE={};selR=null;selP=null;selN=0}
-function opsAll(){return ED.del.map(function(r){return {r:r,x:1}}).concat(ED.ops||[])}
+function nsel(){return Object.keys(selE).length}
 function bbox(it){var p=it.p,r=[1e18,1e18,-1e18,-1e18],k;for(k=0;k<p.length;k+=2){if(p[k]<r[0])r[0]=p[k];if(p[k+1]<r[1])r[1]=p[k+1];if(p[k]>r[2])r[2]=p[k];if(p[k+1]>r[3])r[3]=p[k+1]}return r}
 function dseg(w,a,b,c,d){var dx=c-a,dy=d-b,l=dx*dx+dy*dy,t=l?Math.max(0,Math.min(1,((w[0]-a)*dx+(w[1]-b)*dy)/l)):0;return Math.hypot(w[0]-a-t*dx,w[1]-b-t*dy)}
 function pega(w){var best=-1,bd=14/V.s;
   ED.add.forEach(function(it,i){var p=it.p,st=it.k==="s"?4:2,k;for(k=0;k+3<p.length;k+=st){var d=dseg(w,p[k],p[k+1],p[k+2],p[k+3]);if(d<bd){bd=d;best=i}}});return best}
 function caixa(r){
-  var e;limpaSel();
+  var i,e;selE={};
+  if(D){if(!D.buf)D.buf=toBIN(D);e=parseBIN(D.buf,mk,ED.del,r);
+    if(e.n>30000){aviso("Área grande demais ("+e.n+" segmentos). Selecione uma região menor.");return}}
+  snap();
   ED.add.forEach(function(it,i){var b=bbox(it);if(b[0]>=r[0]&&b[1]>=r[1]&&b[2]<=r[2]&&b[3]<=r[3])selE[i]=true});
-  if(D){if(!D.buf)D.buf=toBIN(D);e=parseBIN(D.buf,mk,opsAll(),r);if(e.n){selR=r;selP=e.hp;selN=e.n}}
-  aviso(nsel()?"Selecionado"+(selN?" ("+selN+" linhas da planta)":"")+". Use Mover ou Apagar.":"Nada nessa área.");draw()}
+  if(e&&e.n){for(var c in e.ext){ED.add.push({c:c,k:"s",p:e.ext[c]});selE[ED.add.length-1]=true}ED.del.push(r);refazBase()}
+  saveED();aviso(nsel()?"Selecionado. Use Mover ou Apagar.":"Nada nesta área.")}
 function apagar(){if(!nsel()){aviso("Selecione algo primeiro.");return}
-  var n=nsel(),rf=!!selR;snap();if(selR)(ED.ops=ED.ops||[]).push({r:selR,x:1});
-  ED.add=ED.add.filter(function(_,i){return !selE[i]});limpaSel();if(rf)refazBase();saveED();toast(n+(n>1?" itens apagados":" item apagado"),"Desfazer",desfazer)}
+  var n=nsel();snap();ED.add=ED.add.filter(function(_,i){return !selE[i]});selE={};saveED();toast(n+(n>1?" itens apagados":" item apagado"),"Desfazer",desfazer)}
 function fechaLinha(){if(cur.length>=4){snap();ED.add.push({c:"#000000",k:"p",p:cur});saveED()}cur=[]}
 function setTool(t){if(tool==="lin")fechaLinha();tool=t;mp=[];box=null;mv=null;off=null;shp=null;hw=null;sn=null;aviso(dicas[t]);ui();draw()}
 async function medida(){
@@ -547,9 +551,9 @@ function fimLin(o){
     w=s2w(o.x,o.y);
     if(vd){var d0=vd;vd=null;sn=null;if(d0.n)saveED()}
     else if(box&&o.mv){var b=box;box=null;caixa([Math.min(b[0],b[2]),Math.min(b[1],b[3]),Math.max(b[0],b[2]),Math.max(b[1],b[3])])}
-    else{box=null;limpaSel();var i=pega(w);if(i>=0){selE[i]=true;aviso("Selecionada · comprimento "+fmtD(lenIt(ED.add[i]))+". Use Mover ou Apagar.")}}}
+    else{box=null;selE={};var i=pega(w);if(i>=0){selE[i]=true;aviso("Selecionada · comprimento "+fmtD(lenIt(ED.add[i]))+". Use Mover ou Apagar.")}}}
   else if(tool==="mov"){
-    if(mv&&off&&o.mv){snap();var rf=!!selR;if(selR)(ED.ops=ED.ops||[]).push({r:selR,dx:r2(off[0]),dy:r2(off[1])});ED.add.forEach(function(it,i){if(selE[i]){for(var k=0;k<it.p.length;k+=2){it.p[k]=r2(it.p[k]+off[0]);it.p[k+1]=r2(it.p[k+1]+off[1])}delete it.P}});selR=null;selP=null;selN=0;if(rf)refazBase();saveED()}
+    if(mv&&off&&o.mv){snap();ED.add.forEach(function(it,i){if(selE[i]){for(var k=0;k<it.p.length;k+=2){it.p[k]=r2(it.p[k]+off[0]);it.p[k+1]=r2(it.p[k+1]+off[1])}delete it.P}});saveED()}
     mv=null;off=null}
   else if(tool==="ret"||tool==="cir"){
     if(shp&&o.mv){var e=alvo(o.x,o.y,null);shp[2]=e[0];shp[3]=e[1];var q=formaPts(tool,shp);if(q){snap();ED.add.push({c:"#000000",k:"p",p:q});saveED()}}
@@ -573,6 +577,7 @@ function ui(){
   var tdo=perfil==="todos",ctx=(lin||mede)&&((tool==="lin"&&cur.length>0)||((tool==="med"||tool==="esc")&&mp.length>0));
   $("bLogin").hidden=!FIREBASE;$("bEdit").hidden=!canEdit;$("bEdit").textContent=mode==="editar"?"Concluir":"Editar";
   $("bLin").hidden=!(canEdit&&tdo);$("bLin").textContent=lin?"Concluir linhas":"Editar linhas";
+  $("b3d").hidden=!D;$("b3d").textContent=v3.on?"Voltar ao 2D":"Ver em 3D";
   $("bMed").hidden=!D;$("bMed").textContent=mede?"Fechar medição":"Medir";
   var cv0=contaVenc(),sa=area()!=="manut";
   $("bVenc").hidden=!sa||!(cv0.t||soVenc);$("bVenc").textContent=soVenc?"Mostrar todos":"Vencimentos ("+cv0.t+")";$("bVenc").classList.toggle("on",soVenc);
@@ -585,9 +590,10 @@ function ui(){
   $("tIma").classList.toggle("on",ima);$("tOrt").classList.toggle("on",ort);
   $("tUnd").disabled=!pilha.length;$("tRef").disabled=!pilhaR.length;
   var dk=!$("dock").hidden;if(dk!==dockOn){dockOn=dk;setTimeout(function(){size();if(D){base=null;renderBase()}else draw()},0)}
-  $("bSend").hidden=!(FIREBASE&&canEdit&&tdo);$("bHist").hidden=!(FIREBASE&&canEdit);$("bDxf").hidden=$("bFull").hidden=$("bJson").hidden=!podeBaixar;$("bAdd").classList.toggle("on",addMode);
+  $("bAtiv").hidden=!(DB&&logado);$("bMig").hidden=!temMig;
+  $("bSend").hidden=!(FIREBASE&&canEdit&&tdo);$("bAdd").classList.toggle("on",addMode);
   $("sel").hidden=!sel;
-  if(sel){$("nome").value=sel.nome;$("nome").readOnly=!editando();$("tipoSel").value=sel.t||"maq";$("tipoSel").disabled=!editando();$("bDel").hidden=!editando();$("acoes").hidden=!editando();detalhes()}
+  if(sel){$("nome").value=sel.nome;$("nome").readOnly=!editando();$("tipoSel").value=sel.t||"maq";$("tipoSel").disabled=!editando();$("bDel").hidden=!editando();$("acoes").hidden=!editando();$("bHist").hidden=!DB;detalhes()}
 }
 function lista(){
   if(soVenc&&!contaVenc().t)soVenc=false;
@@ -595,33 +601,11 @@ function lista(){
   s.innerHTML="";o0.value="";o0.textContent=a==="sesmt"?"Buscar hidrante, extintor…":a==="manut"?"Buscar máquina…":"Buscar…";s.appendChild(o0);
   VM().sort(function(x,y){return x.nome.localeCompare(y.nome)}).forEach(function(m){
     var o=document.createElement("option");o.value=m.id;o.textContent=a==="todos"?m.nome+" · "+tipoDe(m).n:m.nome;s.appendChild(o)});
-  legenda();
+  legenda();if(v3.on)v3.dirty=1;
 }
 function save(){
-  if(DB){var my=++vM;dM=true;sv();clearTimeout(st);st=setTimeout(function(){
-    grava(my)},400)}
+  if(DB){var my=++vM;dM=true;sv();clearTimeout(st);st=setTimeout(function(){sync(my)},400)}
   else try{localStorage.setItem("planta_maquinas",JSON.stringify(M))}catch(e){}
-}
-function limpo(m){var c={};for(var k in m)if(k!=="por"&&k!=="em"&&k!=="area")c[k]=m[k];return JSON.stringify(c)}
-function grava(my){
-  var ch=[],ids={},ant={},t=Date.now(),lotes=[],k;
-  M.forEach(function(m){var j=limpo(m),o=Mb[m.id];ids[m.id]=1;
-    if(o===undefined)ch.push({id:m.id,a:migrando?"migrou":"criou",d:j,p:m});
-    else if(o!==j){var ob=JSON.parse(o);ch.push({id:m.id,a:ob.nome!==m.nome?"renomeou":(ob.x!==m.x||ob.y!==m.y)?"moveu":"editou",ant:o,d:j,p:m})}});
-  Object.keys(Mb).forEach(function(id){if(!ids[id])ch.push({id:id,a:"excluiu",ant:Mb[id]})});
-  migrando=false;
-  if(!ch.length){if(my===vM)dM=false;sv();return}
-  ch.forEach(function(c){ant[c.id]=Mb[c.id];if(c.a==="excluiu")delete Mb[c.id];else Mb[c.id]=c.d});
-  for(k=0;k<ch.length;k+=200)lotes.push(ch.slice(k,k+200));
-  Promise.all(lotes.map(function(lt){var b=DB.batch();
-    lt.forEach(function(c){
-      var nome=c.p?c.p.nome:JSON.parse(c.ant).nome;
-      if(c.a==="excluiu")b.delete(DB.doc(DB.fs,"pontos",c.id));
-      else{var o=JSON.parse(c.d);o.area=tipoDe(c.p).a;o.por=eu;o.em=t;b.set(DB.doc(DB.fs,"pontos",c.id),o)}
-      b.set(DB.doc(DB.col(DB.fs,"historico")),{pt:c.id,nome:nome,acao:c.a,antes:c.ant||"",depois:c.d||"",por:eu,em:t})});
-    return b.commit()}))
-  .then(function(){if(my===vM)dM=false;errSv=false;sv()})
-  .catch(function(){ch.forEach(function(c){if(ant[c.id]===undefined)delete Mb[c.id];else Mb[c.id]=ant[c.id]});errSv=true;sv();aviso("Sem permissão para salvar.")});
 }
 function escolher(m){ckey="";sel=m;ui();draw()}
 
@@ -671,7 +655,7 @@ function fim(e){
 cv.addEventListener("pointerup",fim);cv.addEventListener("pointercancel",fim);
 cv.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse"){hov=null;hw=null;sn=null;draw()}});
 cv.addEventListener("wheel",function(e){e.preventDefault();var p=pos(e);zoomEm(p[0],p[1],Math.exp(-e.deltaY*0.0015));draw();later()},{passive:false});
-window.addEventListener("resize",function(){size();if(D){base=null;fitView();renderBase()}});
+window.addEventListener("resize",function(){size();if(v3.on){size3d();return}if(D){base=null;fitView();renderBase()}});
 
 // botões
 $("lista").onchange=function(){
@@ -722,7 +706,7 @@ $("bCsv").onclick=function(){
   baixar("relatorio.csv","\ufeff"+L.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(";")}).join("\r\n"),"text/csv")};
 $("bAdd").onclick=function(){addMode=!addMode;ui();aviso(addMode?"Toque no ponto da planta para adicionar: "+TIPOS[$("tipoAdd").value||"maq"].n+".":"")};
 document.addEventListener("keydown",function(e){
-  var t=e.target.tagName||"";if(t==="INPUT"||t==="SELECT"||t==="TEXTAREA"||$("dlg").open)return;
+  var t=e.target.tagName||"";if(t==="INPUT"||t==="SELECT"||t==="TEXTAREA"||$("dlg").open||$("dlgH").open)return;
   var k=(e.key||"").toLowerCase(),c=e.ctrlKey||e.metaKey,ed=lin||editando();
   if(c&&(k==="z"||k==="y")&&ed){e.preventDefault();if(k==="y"||e.shiftKey)refazer();else desfazer();return}
   if(lin||mede){
@@ -737,6 +721,15 @@ document.addEventListener("keydown",function(e){
     var st2=e.shiftKey?5:1,dx=k==="arrowleft"?-1:k==="arrowright"?1:0,dy=k==="arrowdown"?-1:k==="arrowup"?1:0;
     if(dx||dy){e.preventDefault();nudge(dx*st2,dy*st2)}}
 });
+$("b3d").onclick=function(){if(v3.on)fecha3d();else abre3d()};
+$("h3x").onclick=fecha3d;
+$("h3m").onclick=function(){alterna3d()};
+$("h3c").onclick=camadas3d;
+$("h3h").onclick=altura3d;
+$("bHist").onclick=function(){if(sel&&DB)histPonto(sel)};
+$("bAtiv").onclick=atividade;
+$("bMig").onclick=migrar;
+$("hX").onclick=function(){$("dlgH").close()};
 $("bOk").onclick=function(){sel=null;ui();draw()};
 $("bDel").onclick=excluirSel;
 $("bDup").onclick=duplica;
@@ -744,29 +737,13 @@ document.querySelectorAll("#acoes .nb").forEach(function(b){b.onclick=function()
 $("nome").oninput=function(){if(sel&&editando()){snapC("nome:"+sel.id);sel.nome=this.value;save();draw()}};
 $("nome").onchange=lista;
 $("bOpen").onclick=function(){$("fil").click()};
-function baixar(nome,txt,tipo){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(Array.isArray(txt)?txt:[txt],{type:tipo}));a.download=nome;a.click()}
-function logBaixou(a){if(DB)DB.setDoc(DB.doc(DB.col(DB.fs,"historico")),{pt:"",nome:"",acao:a,antes:"",depois:"",por:eu,em:Date.now()}).catch(function(){})}
-$("bFull").onclick=function(){
-  if(!D){aviso("Abra ou carregue a planta primeiro.");return}
-  aviso("Gerando o DXF… pode levar alguns segundos.");
-  setTimeout(function(){
-    if(!D.buf)D.buf=toBIN(D);
-    var parts=["0\nSECTION\n2\nENTITIES\n"],bf=[],n=0,f=function(v){return Math.round(v*100)/100};
-    eachSeg(D.buf,opsAll(),function(c,a,b,x,y){
-      bf.push("0\nLINE\n8\nLINHA_"+c.slice(1)+"\n420\n"+parseInt(c.slice(1),16)+"\n10\n"+f(a)+"\n20\n"+f(b)+"\n30\n0\n11\n"+f(x)+"\n21\n"+f(y)+"\n31\n0\n");
-      if(++n%2000===0){parts.push(bf.join(""));bf=[]}});
-    parts.push(bf.join(""));
-    D.texts.forEach(function(t){parts.push("0\nTEXT\n8\nTEXTO\n10\n"+t[0]+"\n20\n"+t[1]+"\n30\n0\n40\n"+t[2]+"\n1\n"+String(t[4]).replace(/[\r\n]/g," ")+"\n50\n"+t[3]+"\n")});
-    ED.add.forEach(function(it){var p=it.p,st=it.k==="s"?4:2,k;for(k=0;k+3<p.length;k+=st)parts.push("0\nLINE\n8\nEDICAO\n10\n"+p[k]+"\n20\n"+p[k+1]+"\n30\n0\n11\n"+p[k+2]+"\n21\n"+p[k+3]+"\n31\n0\n")});
-    VM().forEach(function(m){var ly=tipoDe(m).y;parts.push("0\nCIRCLE\n8\n"+ly+"\n10\n"+m.x+"\n20\n"+m.y+"\n30\n0\n40\n2\n0\nTEXT\n8\n"+ly+"\n10\n"+(m.x+3)+"\n20\n"+m.y+"\n30\n0\n40\n2\n1\n"+String(m.nome).replace(/[\r\n]/g," ")+"\n")});
-    parts.push("0\nENDSEC\n0\nEOF\n");
-    baixar("planta-editada.dxf",parts,"application/dxf");logBaixou("baixou a planta completa em DXF");aviso("")},30)};
-$("bJson").onclick=function(){logBaixou("baixou o backup JSON");baixar("maquinas.json",JSON.stringify(VM(),null,1),"application/json")};
+function baixar(nome,txt,tipo){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:tipo}));a.download=nome;a.click()}
+$("bJson").onclick=function(){baixar("pontos.json",JSON.stringify(VM(),null,1),"application/json")};
 $("bDxf").onclick=function(){
-  logBaixou("baixou os pontos em DXF");var s="0\nSECTION\n2\nENTITIES\n";
+  var s="0\nSECTION\n2\nENTITIES\n";
   VM().forEach(function(m){var ly=tipoDe(m).y;s+="0\nCIRCLE\n8\n"+ly+"\n10\n"+m.x+"\n20\n"+m.y+"\n30\n0\n40\n2\n0\nTEXT\n8\n"+ly+"\n10\n"+(m.x+3)+"\n20\n"+m.y+"\n30\n0\n40\n2\n1\n"+m.nome+"\n"});
   ED.add.forEach(function(it){var p=it.p,st=it.k==="s"?4:2,k;for(k=0;k+3<p.length;k+=st)s+="0\nLINE\n8\nEDICAO\n10\n"+p[k]+"\n20\n"+p[k+1]+"\n30\n0\n11\n"+p[k+2]+"\n21\n"+p[k+3]+"\n31\n0\n"});
-  baixar("maquinas.dxf",s+"0\nENDSEC\n0\nEOF\n","application/dxf")};
+  baixar("pontos.dxf",s+"0\nENDSEC\n0\nEOF\n","application/dxf")};
 $("fil").onchange=async function(){
   var f=this.files[0];this.value="";if(!f)return;var n=f.name.toLowerCase();
   try{
@@ -790,9 +767,7 @@ async function enviar(){
     var u=new Uint8Array(D.buf||toBIN(D)),C=700000,n=Math.ceil(u.length/C),i;
     for(i=0;i<n;i++){aviso("Enviando a planta… parte "+(i+1)+" de "+n);await DB.setDoc(DB.doc(DB.fs,"planta","desenho_"+i),{b:DB.Bytes.fromUint8Array(u.slice(i*C,(i+1)*C))})}
     await DB.setDoc(DB.doc(DB.fs,"planta","desenho"),{n:n,em:Date.now()});
-    aviso("Planta guardada no servidor ("+n+" partes). Pode sair e entrar para conferir.");
-    if(ED.del.length||(ED.ops||[]).length||ED.add.length){
-      if(await dialogo("Zerar as edições de linhas?","Se esta planta já tem as mudanças (por exemplo, veio do LibreCAD ou da exportação completa), zere as linhas movidas, apagadas e desenhadas para não aplicar duas vezes.",null,null,"Zerar")){snap();ED={del:[],add:[],esc:ED.esc,ops:[]};saveED();refazBase()}}
+    aviso("Planta guardada no servidor ("+n+" partes). Pode sair e entrar para conferir.")
   }catch(e){aviso("Não consegui enviar ("+(e.code||e.message)+"). Confira se o seu e-mail está em editores.")}
 }
 $("bSend").onclick=enviar;
@@ -807,58 +782,391 @@ async function carregaDesenho(){
   usar(parseBIN(all.buffer,mk));
 }
 
+// ===== visão 3D (WebGL2 próprio, sem bibliotecas) =====
+var v3={on:false,walk:false,gl:null,pr:null,h:3,k:1,kProv:false,layers:[],off:{},dirty:1,keys:{},jx:0,jy:0,ps:{},raf:0,last:0,
+  cam:{tx:0,ty:0,yaw:-0.8,pit:0.85,dist:50},pl:{x:0,y:0,yaw:0,pit:0},lastSel:null,S:null,nS:0,grid:null,labs:[],ex:50,vp:null,eye:[0,0,0],w:1,hh:1,dpr:1,nW:0,nP:0};
+try{var hh0=parseFloat(localStorage.getItem("planta_h3d"));if(hh0>0)v3.h=hh0;v3.off=JSON.parse(localStorage.getItem("planta_cam3d")||"{}")||{}}catch(e){}
+var VS3="#version 300 es\nlayout(location=0) in vec3 aPos;layout(location=1) in vec3 aNor;layout(location=2) in vec4 iSeg;layout(location=3) in vec3 iDim;layout(location=4) in vec3 iCol;\nuniform mat4 uVP;uniform vec3 uCam;uniform vec2 uFog;\nout vec3 vCol;out float vFog;\nvoid main(){\n vec2 d=iSeg.zw-iSeg.xy;float L=length(d);vec2 ax=L>1e-6?d/L:vec2(1.,0.);vec2 nx=vec2(-ax.y,ax.x);\n float th=abs(iDim.x);float ex=iDim.x>0.?th:0.;float len=L+ex;\n vec2 p=iSeg.xy-ax*ex*.5+ax*aPos.x*len+nx*aPos.y*th;\n vec3 wp=vec3(p,iDim.y+aPos.z*iDim.z);\n vec3 n=normalize(vec3(ax*aNor.x+nx*aNor.y,aNor.z));\n float sh=.5+.5*max(dot(n,normalize(vec3(.35,.5,.8))),0.);\n sh*=mix(.82,1.,aPos.z);\n vCol=iCol*sh;\n float dd=distance(wp,uCam);vFog=clamp((dd-uFog.x)/(uFog.y-uFog.x),0.,1.);\n gl_Position=uVP*vec4(wp,1.);\n}";
+var FS3="#version 300 es\nprecision mediump float;in vec3 vCol;in float vFog;out vec4 o;\nvoid main(){o=vec4(mix(vCol,vec3(.81,.91,.97),vFog),1.);}";
+function m4mul(a,b){var o=new Float32Array(16),i,j,k,t;for(i=0;i<4;i++)for(j=0;j<4;j++){t=0;for(k=0;k<4;k++)t+=a[k*4+j]*b[i*4+k];o[i*4+j]=t}return o}
+function m4persp(fy,as,n,f){var t=1/Math.tan(fy/2);return new Float32Array([t/as,0,0,0,0,t,0,0,0,0,(f+n)/(n-f),-1,0,0,2*f*n/(n-f),0])}
+function m4look(e,c){
+  var z=[e[0]-c[0],e[1]-c[1],e[2]-c[2]],l=Math.hypot(z[0],z[1],z[2]);z=[z[0]/l,z[1]/l,z[2]/l];
+  var x=[-z[1],z[0],0];l=Math.hypot(x[0],x[1])||1;x=[x[0]/l,x[1]/l,0];
+  var y=[z[1]*x[2]-z[2]*x[1],z[2]*x[0]-z[0]*x[2],z[0]*x[1]-z[1]*x[0]];
+  return new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-(x[0]*e[0]+x[1]*e[1]+x[2]*e[2]),-(y[0]*e[0]+y[1]*e[1]+y[2]*e[2]),-(z[0]*e[0]+z[1]*e[1]+z[2]*e[2]),1])}
+function hex3(c){var m=/^#?([0-9a-f]{6})$/i.exec(c||"");if(!m)return [.5,.5,.5];var n=parseInt(m[1],16);return [(n>>16&255)/255,(n>>8&255)/255,(n&255)/255]}
+function ini3d(){
+  var c=$("c3"),gl=c.getContext("webgl2",{antialias:true,alpha:true});
+  if(!gl){aviso("Este aparelho não suporta o 3D (WebGL2).");return false}
+  function sh(t,src){var o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o}
+  try{var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS3));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS3));gl.linkProgram(pr);
+    if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(pr))}
+  catch(e){aviso("Não consegui iniciar o 3D: "+e.message);return false}
+  v3.gl=gl;v3.pr=pr;v3.u={vp:gl.getUniformLocation(pr,"uVP"),cam:gl.getUniformLocation(pr,"uCam"),fog:gl.getUniformLocation(pr,"uFog")};
+  var F=[[1,0,0,0,1,0,0,0,1],[-1,0,0,0,0,1,0,1,0],[0,1,0,0,0,1,1,0,0],[0,-1,0,1,0,0,0,0,1],[0,0,1,1,0,0,0,1,0],[0,0,-1,0,1,0,1,0,0]],C=[[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]],cube=[];
+  F.forEach(function(f){var n=f.slice(0,3),u=f.slice(3,6),v=f.slice(6,9);
+    C.forEach(function(q){var p=[.5+n[0]*.5+q[0]*.5*u[0]+q[1]*.5*v[0],n[1]*.5+q[0]*.5*u[1]+q[1]*.5*v[1],.5+n[2]*.5+q[0]*.5*u[2]+q[1]*.5*v[2]];cube.push(p[0],p[1],p[2],n[0],n[1],n[2])})});
+  v3.cube=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,v3.cube);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(cube),gl.STATIC_DRAW);
+  function vao(){var a=gl.createVertexArray(),b=gl.createBuffer();gl.bindVertexArray(a);
+    gl.bindBuffer(gl.ARRAY_BUFFER,v3.cube);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,24,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,3,gl.FLOAT,false,24,12);
+    gl.bindBuffer(gl.ARRAY_BUFFER,b);
+    gl.enableVertexAttribArray(2);gl.vertexAttribPointer(2,4,gl.FLOAT,false,40,0);gl.vertexAttribDivisor(2,1);
+    gl.enableVertexAttribArray(3);gl.vertexAttribPointer(3,3,gl.FLOAT,false,40,16);gl.vertexAttribDivisor(3,1);
+    gl.enableVertexAttribArray(4);gl.vertexAttribPointer(4,3,gl.FLOAT,false,40,28);gl.vertexAttribDivisor(4,1);
+    gl.bindVertexArray(null);return {a:a,b:b}}
+  v3.vw=vao();v3.vp_=vao();
+  gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);
+  var cv3=$("c3");
+  cv3.addEventListener("pointerdown",function(e){cv3.setPointerCapture(e.pointerId);v3.ps[e.pointerId]={x:e.offsetX,y:e.offsetY,x0:e.offsetX,y0:e.offsetY,t:Date.now(),mv:false};if(Object.keys(v3.ps).length>1)for(var i in v3.ps)v3.ps[i].mv=true;e.preventDefault()});
+  cv3.addEventListener("pointermove",function(e){
+    var p=v3.ps[e.pointerId];if(!p)return;var ids=Object.keys(v3.ps),dx=e.offsetX-p.x,dy=e.offsetY-p.y;
+    if(Math.hypot(e.offsetX-p.x0,e.offsetY-p.y0)>8)p.mv=true;
+    if(ids.length===1){
+      if(v3.walk){v3.pl.yaw-=dx*.005;v3.pl.pit=Math.max(-1.2,Math.min(1.2,v3.pl.pit-dy*.005))}
+      else{v3.cam.yaw-=dx*.006;v3.cam.pit=Math.max(.08,Math.min(1.5,v3.cam.pit+dy*.006))}}
+    else if(ids.length===2&&!v3.walk){
+      var o=v3.ps[ids[0]===String(e.pointerId)?ids[1]:ids[0]],d0=Math.hypot(p.x-o.x,p.y-o.y);
+      p.x=e.offsetX;p.y=e.offsetY;var d1=Math.hypot(p.x-o.x,p.y-o.y);
+      if(d1>10&&d0>10)v3.cam.dist=Math.max(4,Math.min(v3.ex*4,v3.cam.dist*d0/d1));
+      var c=v3.cam,sc=c.dist/(v3.hh||600)*.6/2;
+      c.tx+=Math.sin(c.yaw)*dx*sc-Math.cos(c.yaw)*dy*sc;c.ty+=-Math.cos(c.yaw)*dx*sc-Math.sin(c.yaw)*dy*sc}
+    p.x=e.offsetX;p.y=e.offsetY});
+  function up(e){var p=v3.ps[e.pointerId];if(!p)return;delete v3.ps[e.pointerId];
+    if(!p.mv&&Date.now()-p.t<600&&!Object.keys(v3.ps).length)pick3d(e.offsetX,e.offsetY)}
+  cv3.addEventListener("pointerup",up);cv3.addEventListener("pointercancel",function(e){delete v3.ps[e.pointerId]});
+  cv3.addEventListener("wheel",function(e){e.preventDefault();if(!v3.walk)v3.cam.dist=Math.max(4,Math.min(v3.ex*4,v3.cam.dist*Math.exp(e.deltaY*.001)))},{passive:false});
+  var joy=$("joy"),kn=$("knob");
+  function jv(e){var r=joy.getBoundingClientRect(),x=e.clientX-r.left-55,y=e.clientY-r.top-55,l=Math.hypot(x,y),m=50;if(l>m){x*=m/l;y*=m/l}kn.style.left=(35+x)+"px";kn.style.top=(35+y)+"px";v3.jx=x/m;v3.jy=-y/m}
+  joy.addEventListener("pointerdown",function(e){joy.setPointerCapture(e.pointerId);jv(e);e.preventDefault()});
+  joy.addEventListener("pointermove",function(e){if(joy.hasPointerCapture(e.pointerId))jv(e)});
+  function jend(){kn.style.left="35px";kn.style.top="35px";v3.jx=0;v3.jy=0}
+  joy.addEventListener("pointerup",jend);joy.addEventListener("pointercancel",jend);
+  document.addEventListener("keydown",function(e){if(!v3.on)return;var t=e.target.tagName||"";if(t==="INPUT"||t==="SELECT"||t==="TEXTAREA")return;var k=(e.key||"").toLowerCase();
+    if("wasdqe".indexOf(k)>=0&&k.length===1||k.indexOf("arrow")===0||k==="shift"){v3.keys[k]=true;if(v3.walk&&k.indexOf("arrow")===0)e.preventDefault()}});
+  document.addEventListener("keyup",function(e){var k=(e.key||"").toLowerCase();delete v3.keys[k]});
+  window.addEventListener("blur",function(){v3.keys={}});
+  return true}
+function size3d(){
+  var r=$("stage").getBoundingClientRect(),c=$("c3");v3.dpr=Math.min(window.devicePixelRatio||1,2);v3.w=r.width;v3.hh=r.height;
+  c.width=Math.max(2,Math.round(r.width*v3.dpr));c.height=Math.max(2,Math.round(r.height*v3.dpr))}
+function escala3d(){
+  var b=D.b,ext=Math.max(b[2]-b[0],b[3]-b[1]),c=[1,.01,.001],i;
+  if(ED.esc>0){v3.k=ED.esc;v3.kProv=false;return}
+  v3.kProv=true;v3.k=1;for(i=0;i<3;i++)if(ext*c[i]>=10&&ext*c[i]<=600){v3.k=c[i];break}}
+function grupos3d(){
+  var out={},del=ED.del,nd=del.length;
+  if(D){if(!D.buf)D.buf=toBIN(D);
+    var buf=D.buf,dv=new DataView(buf),hl=dv.getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,hl))),o=4+hl,q=h.q;
+    h.groups.forEach(function(g){
+      var lens=new Uint32Array(buf,o,g.n);o+=4*g.n;var pts=new Int32Array(buf,o,g.p*2);o+=8*g.p;
+      var A=out[g.c]||(out[g.c]=[]),k=0,i,j,px,py,x,y;
+      for(i=0;i<g.n;i++)for(j=0;j<lens[i];j++,k+=2){x=pts[k]/q;y=pts[k+1]/q;if(j&&(x!==px||y!==py)&&!(nd&&oculto(del,px,py,x,y)))A.push(px,py,x,y);px=x;py=y}})}
+  ED.add.forEach(function(it){var A=out[it.c]||(out[it.c]=[]),p=it.p,k;
+    if(it.k==="s"){for(k=0;k+3<p.length;k+=4)A.push(p[k],p[k+1],p[k+2],p[k+3])}
+    else for(k=2;k+1<p.length;k+=2)A.push(p[k-2],p[k-1],p[k],p[k+1])});
+  return out}
+function build3d(){
+  var gl=v3.gl,G=grupos3d(),k=v3.k,cs=Object.keys(G),tot=0,i,j;
+  v3.layers=cs.map(function(c){return {c:c,n:G[c].length/4}}).sort(function(a,b){return b.n-a.n});
+  cs.forEach(function(c){if(!v3.off[c])tot+=G[c].length/4});
+  var cap=250000,minL=0,cut=false;
+  if(tot>cap){minL=.1;for(i=0;i<6;i++){var n=0;cs.forEach(function(c){if(v3.off[c])return;var A=G[c];for(var q=0;q<A.length;q+=4)if(Math.hypot(A[q+2]-A[q],A[q+3]-A[q+1])*k>=minL)n++});if(n<=cap)break;minL*=2}cut=true}
+  var b=D.b,cx0=(b[0]+b[2])/2*k,cy0=(b[1]+b[3])/2*k,ex=Math.max(b[2]-b[0],b[3]-b[1])*k;v3.ex=Math.max(ex,10);
+  var arr=new Float32Array((tot+2)*10),S=new Float32Array((tot+2)*4),o=0,ns=0;
+  function put(x1,y1,x2,y2,th,base,h,c){arr[o++]=x1;arr[o++]=y1;arr[o++]=x2;arr[o++]=y2;arr[o++]=th;arr[o++]=base;arr[o++]=h;arr[o++]=c[0];arr[o++]=c[1];arr[o++]=c[2]}
+  put(cx0-ex*10,cy0,cx0+ex*10,cy0,-ex*20,-.2,.15,[.62,.73,.6]);
+  put(b[0]*k-2,cy0,b[2]*k+2,cy0,-(b[3]-b[1])*k-4,-.05,.05,[.52,.58,.65]);
+  for(i=0;i<cs.length;i++){var c=cs[i];if(v3.off[c])continue;var A=G[c],rgb=hex3(c),col=[rgb[0]*.2+.93*.8,rgb[1]*.2+.95*.8,rgb[2]*.2+.98*.8];
+    for(j=0;j<A.length;j+=4){var x1=A[j]*k,y1=A[j+1]*k,x2=A[j+2]*k,y2=A[j+3]*k;
+      if(minL&&Math.hypot(x2-x1,y2-y1)<minL)continue;
+      put(x1,y1,x2,y2,.18,0,v3.h,col);S[ns*4]=x1;S[ns*4+1]=y1;S[ns*4+2]=x2;S[ns*4+3]=y2;ns++}}
+  v3.S=S.subarray(0,ns*4);v3.nS=ns;v3.grid=null;v3.nW=o/10;
+  gl.bindBuffer(gl.ARRAY_BUFFER,v3.vw.b);gl.bufferData(gl.ARRAY_BUFFER,arr.subarray(0,o),gl.STATIC_DRAW);
+  if(cut)avisoTemp("Planta muito detalhada: trechos menores que "+(minL*100).toFixed(0)+" cm foram omitidos no 3D.");
+  v3.dirty=1}
+function grade3d(){
+  var g=new Map(),S=v3.S,n=v3.nS,cell=2,i,t;
+  function add(ix,iy,i){var key=(ix+8192)*16384+(iy+8192),a=g.get(key);if(a)a.push(i);else g.set(key,[i])}
+  for(i=0;i<n;i++){var x1=S[i*4],y1=S[i*4+1],x2=S[i*4+2],y2=S[i*4+3],L=Math.hypot(x2-x1,y2-y1),m=Math.max(1,Math.ceil(L/(cell/2))),lx=null,ly=null;
+    for(t=0;t<=m;t++){var ix=Math.floor((x1+(x2-x1)*t/m)/cell),iy=Math.floor((y1+(y2-y1)*t/m)/cell);if(ix!==lx||iy!==ly){add(ix,iy,i);lx=ix;ly=iy}}}
+  v3.grid=g}
+function colide3d(p){
+  if(v3.nS>300000)return;if(!v3.grid)grade3d();
+  var S=v3.S,r=.32,it,ix,iy,dx,dy;
+  for(it=0;it<2;it++){var cx0=Math.floor(p.x/2),cy0=Math.floor(p.y/2);
+    for(ix=cx0-1;ix<=cx0+1;ix++)for(iy=cy0-1;iy<=cy0+1;iy++){var a=v3.grid.get((ix+8192)*16384+(iy+8192));if(!a)continue;
+      for(var q=0;q<a.length;q++){var i=a[q],x1=S[i*4],y1=S[i*4+1],ex=S[i*4+2]-x1,ey=S[i*4+3]-y1,l2=ex*ex+ey*ey,t=l2>0?((p.x-x1)*ex+(p.y-y1)*ey)/l2:0;
+        t=Math.max(0,Math.min(1,t));var qx=x1+ex*t,qy=y1+ey*t;dx=p.x-qx;dy=p.y-qy;var d=Math.hypot(dx,dy),lim=r+.09;
+        if(d<lim){if(d<1e-6){dx=1;dy=0;d=1}p.x+=dx/d*(lim-d);p.y+=dy/d*(lim-d)}}}}}
+function pins3d(){
+  var gl=v3.gl,k=v3.k,A=[],cnt=0,L=VM(),i;
+  function bx(x,y,sx,sy,z,h,c){A.push(x-sx/2,y,x+sx/2,y,-sy,z,h,c[0],c[1],c[2]);cnt++}
+  function ring(x,y,r,c,th,z){var n=Math.max(16,Math.min(72,Math.round(r*10))),a;for(a=0;a<n;a++){var t1=a/n*Math.PI*2,t2=(a+1)/n*Math.PI*2;A.push(x+r*Math.cos(t1),y+r*Math.sin(t1),x+r*Math.cos(t2),y+r*Math.sin(t2),th,z,.03,c[0],c[1],c[2]);cnt++}}
+  var GR=[.45,.48,.52],WH=[.95,.95,.95];
+  L.forEach(function(m){
+    var T=tipoDe(m),x=m.x*k,y=m.y*k,c=hex3(T.c),on=m===sel,ss=situ(m),t=m.t||"maq";
+    if(t==="maq")bx(x,y,1.2,1.2,0,1.5,c);
+    else if(t==="hid"){bx(x,y,.5,.35,0,1,c);bx(x,y,.6,.45,1,.08,WH)}
+    else if(t==="ext"){bx(x,y,.28,.28,0,.65,c);bx(x,y,.12,.12,.65,.12,GR)}
+    else if(t==="man"){bx(x,y,.5,.5,0,.45,c)}
+    else if(t==="sai"){bx(x,y,.12,.12,0,2,GR);bx(x,y,.9,.14,2,.4,c)}
+    else if(t==="pe"){bx(x,y,2.4,2.4,0,.08,c);bx(x,y,.1,.1,0,2.6,GR);bx(x+.4,y,.8,.05,2.2,.4,c)}
+    else bx(x,y,.6,.6,0,1,c);
+    var bw=on?.22:.12;bx(x,y,bw,bw,0,5,c);bx(x,y,.55,.55,5,.5,c);
+    if(ss==="venc")ring(x,y,.95,[.82,0,0],.12,.02);else if(ss==="avenc")ring(x,y,.95,[.96,.63,0],.12,.02);
+    if(on)ring(x,y,1.3,[1,.84,.04],.14,.04);
+    if(mostraAlc&&T.al&&m.alc>0)ring(x,y,m.alc,c,.12,.02)});
+  var arr=new Float32Array(A);v3.nP=cnt;
+  gl.bindBuffer(gl.ARRAY_BUFFER,v3.vp_.b);gl.bufferData(gl.ARRAY_BUFFER,arr,gl.DYNAMIC_DRAW)}
+function proj3d(x,y,z){
+  var m=v3.vp,w=m[3]*x+m[7]*y+m[11]*z+m[15];if(w<=.05)return null;
+  return [(((m[0]*x+m[4]*y+m[8]*z+m[12])/w)*.5+.5)*v3.w,(1-(((m[1]*x+m[5]*y+m[9]*z+m[13])/w)*.5+.5))*v3.hh,w]}
+function pick3d(sx,sy){
+  var best=null,bd=36;
+  VM().forEach(function(m){var p=proj3d(m.x*v3.k,m.y*v3.k,.9);if(!p)return;var d=Math.hypot(p[0]-sx,p[1]-sy);if(d<bd){bd=d;best=m}});
+  if(best){escolher(best);v3.dirty=1}else if(sel){sel=null;ui();v3.dirty=1}}
+function labels3d(){
+  var box=$("lab3"),L=[],e=v3.eye;
+  VM().forEach(function(m){var x=m.x*v3.k,y=m.y*v3.k,d=Math.hypot(x-e[0],y-e[1]);if(m===sel||d<(v3.walk?30:v3.ex*.5))L.push([d,m,x,y])});
+  L.sort(function(a,b){return a[0]-b[0]});L=L.slice(0,24);
+  while(v3.labs.length<L.length){var d=document.createElement("div");d.className="l3";box.appendChild(d);v3.labs.push(d)}
+  v3.labs.forEach(function(d,i){
+    if(i>=L.length){d.style.display="none";return}
+    var p=proj3d(L[i][2],L[i][3],5.9);if(!p){d.style.display="none";return}
+    d.style.display="block";d.textContent=rt(L[i][1]);d.style.transform="translate("+Math.round(p[0])+"px,"+Math.round(p[1])+"px) translate(-50%,-110%)"})}
+function frame3d(t){
+  if(!v3.on)return;v3.raf=requestAnimationFrame(frame3d);
+  var dt=Math.min(.05,(t-v3.last)/1000||0),gl=v3.gl;v3.last=t;
+  if(v3.walk){
+    var P=v3.pl,K=v3.keys,f=(K.w||K.arrowup?1:0)-(K.s||K.arrowdown?1:0)+v3.jy,r=(K.d?1:0)-(K.a?1:0)+v3.jx;
+    if(K.arrowleft)P.yaw+=1.8*dt;if(K.arrowright)P.yaw-=1.8*dt;
+    var sp=(K.shift?6:3.2)*dt,l=Math.hypot(f,r);if(l>1){f/=l;r/=l}
+    P.x+=(Math.cos(P.yaw)*f+Math.sin(P.yaw)*r)*sp;P.y+=(Math.sin(P.yaw)*f-Math.cos(P.yaw)*r)*sp;
+    if(f||r)colide3d(P)}
+  if(v3.dirty||v3.lastSel!==sel){pins3d();v3.dirty=0;v3.lastSel=sel}
+  var eye,ctr,as=Math.max(.2,v3.w/v3.hh);
+  if(v3.walk){var P2=v3.pl;eye=[P2.x,P2.y,1.6];ctr=[eye[0]+Math.cos(P2.pit)*Math.cos(P2.yaw),eye[1]+Math.cos(P2.pit)*Math.sin(P2.yaw),eye[2]+Math.sin(P2.pit)]}
+  else{var C=v3.cam;eye=[C.tx+C.dist*Math.cos(C.pit)*Math.cos(C.yaw),C.ty+C.dist*Math.cos(C.pit)*Math.sin(C.yaw),.5+C.dist*Math.sin(C.pit)];ctr=[C.tx,C.ty,.5]}
+  v3.eye=eye;v3.vp=m4mul(m4persp(v3.walk?1.15:.9,as,.1,5000),m4look(eye,ctr));
+  var cvs=$("c3");gl.viewport(0,0,cvs.width,cvs.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.useProgram(v3.pr);gl.uniformMatrix4fv(v3.u.vp,false,v3.vp);gl.uniform3f(v3.u.cam,eye[0],eye[1],eye[2]);
+  if(v3.walk)gl.uniform2f(v3.u.fog,30,170);else gl.uniform2f(v3.u.fog,v3.ex*1.2,v3.ex*5);
+  gl.bindVertexArray(v3.vw.a);gl.drawArraysInstanced(gl.TRIANGLES,0,36,v3.nW);
+  gl.bindVertexArray(v3.vp_.a);gl.drawArraysInstanced(gl.TRIANGLES,0,36,v3.nP);
+  gl.bindVertexArray(null);labels3d()}
+function centra3d(){
+  var b=D.b,k=v3.k,C=v3.cam;C.tx=(b[0]+b[2])/2*k;C.ty=(b[1]+b[3])/2*k;C.dist=Math.max(v3.ex*.95/Math.min(1,v3.w/v3.hh),20);C.yaw=-.8;C.pit=.85}
+function hud3(){
+  $("h3m").textContent=v3.walk?"Vista aérea":"Andar";$("h3h").textContent="Paredes: "+String(v3.h).replace(".",",")+" m";
+  $("joy").hidden=!(v3.walk&&window.matchMedia&&matchMedia("(pointer:coarse)").matches)}
+function alterna3d(){
+  if(!v3.walk){var P=v3.pl,C=v3.cam;
+    if(sel){P.x=sel.x*v3.k+1.6;P.y=sel.y*v3.k}else{P.x=C.tx;P.y=C.ty}
+    P.yaw=C.yaw+Math.PI;P.pit=0;colide3d(P);v3.walk=true;
+    avisoTemp("Andando: WASD ou setas (Shift corre). No celular, use o botão redondo e arraste a tela para olhar.")}
+  else{v3.walk=false;v3.cam.tx=v3.pl.x;v3.cam.ty=v3.pl.y}
+  v3.keys={};v3.jx=0;v3.jy=0;hud3()}
+function camadas3d(){
+  var box=$("hL");box.innerHTML="";$("hT").textContent="Camadas que viram parede";
+  if(!v3.layers.length)box.textContent="Esta planta não tem linhas.";
+  v3.layers.forEach(function(l){
+    var lb=document.createElement("label"),ck=document.createElement("input"),sw=document.createElement("i"),tx=document.createElement("span");
+    lb.className="f lay";ck.type="checkbox";ck.checked=!v3.off[l.c];ck.style.width="auto";sw.style.background=l.c;
+    tx.textContent="Cor "+l.c+" · "+l.n.toLocaleString("pt-BR")+" trechos";
+    ck.onchange=function(){if(ck.checked)delete v3.off[l.c];else v3.off[l.c]=1;try{localStorage.setItem("planta_cam3d",JSON.stringify(v3.off))}catch(e){}build3d()};
+    lb.appendChild(ck);lb.appendChild(sw);lb.appendChild(tx);box.appendChild(lb)});
+  $("dlgH").showModal()}
+async function altura3d(){
+  var r=await dialogo("Altura das paredes","Pé-direito em metros. A planta não informa a altura, então vale para todas as paredes.","Metros",String(v3.h).replace(".",","),"Aplicar",true);
+  var v=parseFloat(String(r||"").replace(",","."));if(!(v>0))return;
+  v3.h=Math.max(.5,Math.min(30,v));try{localStorage.setItem("planta_h3d",v3.h)}catch(e){}
+  hud3();build3d()}
+function abre3d(){
+  if(!D){aviso("Abra a planta primeiro.");return}
+  if(!v3.gl&&!ini3d())return;
+  if(lin)fechaLinha();lin=false;mede=false;mode="ver";addMode=false;limpaEstado();
+  escala3d();v3.walk=false;v3.on=true;document.body.classList.add("v3d");$("c3").hidden=false;$("bar3").hidden=false;
+  size3d();build3d();centra3d();hud3();ui();
+  v3.last=performance.now();v3.raf=requestAnimationFrame(frame3d);
+  avisoTemp(v3.kProv?"3D com escala provisória. Para medidas reais, defina a Escala no 2D (Editar linhas > Escala).":"Arraste para girar, pinça ou roda para aproximar. Toque num ponto para ver os detalhes.")}
+function fecha3d(){
+  v3.on=false;cancelAnimationFrame(v3.raf);document.body.classList.remove("v3d");$("c3").hidden=true;$("bar3").hidden=true;$("joy").hidden=true;
+  $("lab3").innerHTML="";v3.labs=[];v3.keys={};v3.ps={};ui();draw()}
+
+// ===== dados no Firebase: um registro por ponto, histórico e linhas em partes =====
+var Mbase={},verED=0,carregadoED=false,edLast="",fila=Promise.resolve(),temMig=false,SID=Math.random().toString(36).slice(2);
+var NOMES={nome:"Nome",t:"Tipo",val:"Validade",ult:"Última inspeção",obs:"Observação",alc:"Alcance"};
+function toDoc(m){return {nome:String(m.nome||""),t:TIPOS[m.t]?m.t:"maq",area:tipoDe(m).a,x:+m.x||0,y:+m.y||0,val:m.val||"",ult:m.ult||"",obs:m.obs||"",alc:+m.alc||0}}
+function fromDoc(id,d){return {id:id,nome:d.nome||"",t:d.t||"maq",x:d.x,y:d.y,val:d.val||"",ult:d.ult||"",obs:d.obs||"",alc:d.alc||0}}
+function pref(id){return DB.doc(DB.fs,"pontos",id)}
+function logRef(){return DB.doc(DB.collection(DB.fs,"historico"))}
+function logDoc(id,d,acao,antes,depois){return {pid:id,nome:d.nome,t:d.t,area:d.area,acao:acao,antes:antes,depois:depois,por:eu,em:DB.serverTimestamp()}}
+function sync(my){fila=fila.then(function(){return sync1(my)});return fila}
+async function sync1(my){
+  var ops=[],cur={},i;
+  M.forEach(function(m){
+    cur[m.id]=1;var d=toDoc(m),js=JSON.stringify(d),b=Mbase[m.id];
+    if(b===js)return;
+    if(b===undefined){
+      ops.push({id:m.id,js:js,run:function(bt){bt.set(pref(m.id),Object.assign({},d,{por:eu,em:DB.serverTimestamp()}));bt.set(logRef(),logDoc(m.id,d,"criou",null,d))}})}
+    else{
+      var o=JSON.parse(b),ch={},ant={};
+      Object.keys(d).forEach(function(k){if(d[k]!==o[k]){ch[k]=d[k];ant[k]=o[k]}});
+      ops.push({id:m.id,js:js,run:function(bt){bt.update(pref(m.id),Object.assign({},ch,{por:eu,em:DB.serverTimestamp()}));bt.set(logRef(),logDoc(m.id,d,"alterou",ant,ch))}})}});
+  Object.keys(Mbase).forEach(function(id){
+    if(cur[id])return;var o=JSON.parse(Mbase[id]);
+    ops.push({id:id,js:null,run:function(bt){bt.delete(pref(id));bt.set(logRef(),logDoc(id,o,"excluiu",o,null))}})});
+  try{
+    for(i=0;i<ops.length;i+=200){
+      var grp=ops.slice(i,i+200),bt=DB.writeBatch(DB.fs);
+      grp.forEach(function(o){o.run(bt)});
+      await bt.commit();
+      grp.forEach(function(o){if(o.js===null)delete Mbase[o.id];else Mbase[o.id]=o.js})}
+    if(my===vM)dM=false;errSv=false;sv()
+  }catch(e){errSv=true;sv();aviso(e&&e.code==="permission-denied"?"Sem permissão para salvar estes pontos.":"Não consegui salvar os pontos ("+((e&&e.code)||"erro")+").")}}
+function aplicaPontos(sn,ini){
+  var outros=null,mudou=false;
+  sn.docChanges().forEach(function(c){
+    var id=c.doc.id,d=c.doc.data(),ex=null,i;
+    if(c.doc.metadata.hasPendingWrites)return;
+    for(i=0;i<M.length;i++)if(M[i].id===id){ex=M[i];break}
+    if(c.type==="removed"){if(ex){M=M.filter(function(m){return m!==ex});if(sel===ex)sel=null;mudou=true}delete Mbase[id];return}
+    var rm=toDoc(fromDoc(id,d)),js=JSON.stringify(rm);
+    if(d.por&&d.por!==eu&&!ini)outros=d.por;
+    if(!ex){M.push(fromDoc(id,d));Mbase[id]=js;mudou=true;return}
+    var ob=Mbase[id]?JSON.parse(Mbase[id]):rm,ld=toDoc(ex),r={};
+    Object.keys(rm).forEach(function(k){r[k]=ld[k]!==ob[k]?ld[k]:rm[k]});
+    ex.nome=r.nome;ex.t=r.t;ex.x=r.x;ex.y=r.y;ex.val=r.val;ex.ult=r.ult;ex.obs=r.obs;ex.alc=r.alc;
+    Mbase[id]=js;mudou=true});
+  if(outros){avisoTemp("Pontos atualizados por "+outros+" · o histórico de desfazer foi reiniciado");pilha=[];pilhaR=[]}
+  if(mudou){lista();ui();draw()}}
+async function carregaED(d2){
+  if(!d2)return {del:[],add:[],esc:0};
+  if(typeof d2.j==="string")return JSON.parse(d2.j);
+  var ps=await Promise.all(Array.from({length:d2.n||0},function(_,i){return DB.getDoc(DB.doc(DB.fs,"planta","edicoes_"+i))}));
+  return JSON.parse(ps.map(function(p){return p.data().s}).join(""))}
+async function aplicaMeta(sn){
+  var d2=sn.exists()?sn.data():null,v=d2?(d2.v||0):0;
+  if(d2&&d2.sid===SID){if(v>verED)verED=v;return}
+  if(carregadoED&&v===verED)return;
+  var e;try{e=await carregaED(d2)}catch(err){return}
+  if(d2&&d2.por&&d2.por!==eu&&carregadoED){avisoTemp("Linhas atualizadas por "+d2.por+" · o histórico de desfazer foi reiniciado");pilha=[];pilhaR=[]}
+  if(dE){clearTimeout(se);dE=false;sv();avisoTemp("Outra pessoa alterou as linhas ao mesmo tempo. Suas últimas mudanças nas linhas não foram salvas.")}
+  verED=v;carregadoED=true;aplicaED(e);edLast=js();ui()}
+async function gravaED(j,my){
+  var C=700000,n=Math.max(1,Math.ceil(j.length/C)),ref=DB.doc(DB.fs,"planta","edicoes"),nv=0;
+  try{
+    await DB.runTransaction(DB.fs,async function(tx){
+      var m=await tx.get(ref),d=m.exists()?m.data():{},cur=d.v||0,i;
+      if(carregadoED&&cur!==verED)throw {code:"conflito"};
+      for(i=0;i<n;i++)tx.set(DB.doc(DB.fs,"planta","edicoes_"+i),{s:j.slice(i*C,(i+1)*C)});
+      for(i=n;i<(d.n||0);i++)tx.delete(DB.doc(DB.fs,"planta","edicoes_"+i));
+      tx.set(ref,{n:n,v:cur+1,em:Date.now(),por:eu,sid:SID});
+      tx.set(logRef(),{pid:"linhas",nome:"Linhas da planta",t:"",area:"geral",acao:"linhas",antes:null,depois:{itens:ED.add.length,esc:ED.esc||0},por:eu,em:DB.serverTimestamp()});
+      nv=cur+1});
+    verED=nv;carregadoED=true;edLast=j;if(my===vE)dE=false;errSv=false;sv()
+  }catch(e){
+    if(e&&e.code==="conflito"){clearTimeout(se);dE=false;sv();avisoTemp("Outra pessoa alterou as linhas ao mesmo tempo. Suas últimas mudanças nas linhas não foram salvas; a versão dela será carregada.");return}
+    errSv=true;sv();aviso("Não consegui salvar as linhas ("+((e&&e.code)||"erro")+").")}}
+async function checaMig(){
+  if(!(canEdit&&perfil==="todos")||M.length)return;
+  try{var a=await DB.getDoc(DB.doc(DB.fs,"planta","maquinas"));
+    if(a.exists()&&(a.data().lista||[]).length&&!M.length){temMig=true;ui();aviso("Seus pontos ainda estão no formato antigo. Toque em Migrar dados.")}}
+  catch(e){}}
+async function migrar(){
+  var a=await DB.getDoc(DB.doc(DB.fs,"planta","maquinas")),L=a.exists()?(a.data().lista||[]):[],i;
+  if(!L.length){avisoTemp("Não há pontos no formato antigo para migrar.");return}
+  var ok=await dialogo("Migrar dados","Vão ser copiados "+L.length+" pontos para o novo formato (um registro por ponto, com histórico). Um backup do formato antigo será baixado antes. O documento antigo não é apagado.",null,null,"Migrar");
+  if(!ok)return;
+  baixar("backup-antes-da-migracao.json",JSON.stringify(L,null,1),"application/json");
+  aviso("Migrando "+L.length+" pontos…");
+  var novos=L.map(function(m,k){var o=Object.assign({},m);o.id=String(m.id||(Date.now().toString(36)+k));return o});
+  try{
+    for(i=0;i<novos.length;i+=200){
+      var grp=novos.slice(i,i+200),bt=DB.writeBatch(DB.fs);
+      grp.forEach(function(m){var d=toDoc(m);bt.set(pref(m.id),Object.assign({},d,{por:eu,em:DB.serverTimestamp()}));bt.set(logRef(),logDoc(m.id,d,"migrou",null,d))});
+      await bt.commit()}
+    M=novos.map(function(m){return fromDoc(m.id,toDoc(m))});Mbase={};M.forEach(function(m){Mbase[m.id]=JSON.stringify(toDoc(m))});
+    temMig=false;lista();ui();draw();aviso("");toast("Migração concluída: "+M.length+" pontos.")
+  }catch(e){aviso("A migração parou ("+((e&&e.code)||"erro")+"). Nada foi apagado. Confira se as regras novas foram publicadas.")}}
+
+// histórico de alterações
+function fmtV(k,v){if(v===undefined||v===null||v==="")return "(vazio)";if(k==="t")return (TIPOS[v]||TIPOS.maq).n;if(k==="val"||k==="ult")return br(v);if(k==="alc")return v+" m";return String(v)}
+function descLog(e){
+  var d=e.depois||{},a=e.antes||{},p=[];
+  if(e.acao==="criou")return "criou "+(TIPOS[e.t]||TIPOS.maq).n.toLowerCase();
+  if(e.acao==="migrou")return "migrado do formato antigo";
+  if(e.acao==="excluiu")return "excluiu";
+  if(e.acao==="linhas")return "alterou as linhas da planta ("+(d.itens||0)+" itens)";
+  Object.keys(d).forEach(function(k){if(k==="x"||k==="y"||k==="area")return;p.push((NOMES[k]||k)+": "+fmtV(k,a[k])+" → "+fmtV(k,d[k]))});
+  if("x" in d||"y" in d)p.push("mudou de posição");
+  return p.join("; ")||"alterou"}
+function tms(e){return e.em&&e.em.toMillis?e.em.toMillis():Date.now()}
+function restauraLog(e){
+  if(!editando())return;
+  var ex=M.filter(function(m){return m.id===e.pid})[0];
+  if(e.acao==="excluiu"&&e.antes&&!ex){snap();M.push(fromDoc(e.pid,e.antes))}
+  else if(e.acao==="alterou"&&ex&&e.antes){snap();Object.keys(e.antes).forEach(function(k){ex[k]=e.antes[k]})}
+  else{avisoTemp("Não dá para restaurar este registro agora.");return}
+  save();lista();draw();ui();toast("Versão restaurada","Desfazer",desfazer)}
+function mostraLog(titulo,L,ponto){
+  var box=$("hL");box.innerHTML="";
+  L.sort(function(a,b){return tms(b)-tms(a)});
+  if(!L.length)box.textContent="Nenhum registro.";
+  L.slice(0,60).forEach(function(e){
+    var row=document.createElement("div"),h=document.createElement("b"),t=document.createElement("div");
+    row.className="hi";
+    h.textContent=new Date(tms(e)).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})+" · "+e.por+(ponto?"":" · "+e.nome);
+    t.textContent=descLog(e);row.appendChild(h);row.appendChild(t);
+    if(ponto&&editando()&&(e.acao==="alterou"||e.acao==="excluiu")){
+      var b=document.createElement("button");b.className="mini";b.textContent="Restaurar esta versão";
+      b.onclick=function(){$("dlgH").close();restauraLog(e)};row.appendChild(b)}
+    box.appendChild(row)});
+  $("hT").textContent=titulo;$("dlgH").showModal()}
+function areaPerfil(){return perfil==="sesmt"?"sesmt":perfil==="manut"?"manut":null}
+async function histPonto(m){
+  try{var qs=[DB.collection(DB.fs,"historico"),DB.where("pid","==",m.id)],a=areaPerfil();
+    if(a)qs.push(DB.where("area","==",a));
+    var r=await DB.getDocs(DB.query.apply(null,qs));
+    mostraLog("Histórico · "+m.nome,r.docs.map(function(d){return d.data()}),m)}
+  catch(e){aviso(e&&e.code==="permission-denied"?"Só quem edita pode ver o histórico.":"Não consegui carregar o histórico ("+((e&&e.code)||"erro")+").")}}
+async function atividade(){
+  try{var qs=[DB.collection(DB.fs,"historico")],a=areaPerfil();
+    if(a)qs.push(DB.where("area","==",a));
+    qs.push(DB.orderBy("em","desc"),DB.limit(60));
+    var r=await DB.getDocs(DB.query.apply(null,qs));
+    mostraLog("Atividade recente",r.docs.map(function(d){return d.data()}),null)}
+  catch(e){aviso(e&&e.code==="failed-precondition"?"Falta criar um índice no Firebase para esta consulta. O link está no console do navegador (F12).":e&&e.code==="permission-denied"?"Só quem edita pode ver a atividade.":"Não consegui carregar a atividade ("+((e&&e.code)||"erro")+").")}}
+
 // Firebase (login Google + Firestore)
 async function iniciaFirebase(){
   var B="https://www.gstatic.com/firebasejs/10.12.2/",
       A=await import(B+"firebase-app.js"),Au=await import(B+"firebase-auth.js"),F=await import(B+"firebase-firestore.js"),
       app=A.initializeApp(FIREBASE),auth=Au.getAuth(app),fs=F.getFirestore(app),unsub=null;
-  DB={fs:fs,doc:F.doc,setDoc:F.setDoc,getDoc:F.getDoc,Bytes:F.Bytes,batch:function(){return F.writeBatch(fs)},col:F.collection};
-  $("bHist").onclick=async function(){
-    try{var r=await F.getDocs(F.query(F.collection(fs,"historico"),F.orderBy("em","desc"),F.limit(60))),ul=$("dHl");ul.innerHTML="";
-      if(r.empty){ul.innerHTML="<li>Nenhuma alteração registrada ainda.</li>"}
-      r.forEach(function(d){var h=d.data(),li=document.createElement("li"),a=document.createElement("b"),sm=document.createElement("small");
-        a.textContent=(h.nome?h.nome+" · ":"")+h.acao;sm.textContent=new Date(h.em).toLocaleString("pt-BR")+" · "+h.por;
-        li.appendChild(a);li.appendChild(document.createElement("br"));li.appendChild(sm);ul.appendChild(li)});
-      $("dH").showModal()}catch(e){aviso("Sem permissão para ver o histórico.")}};
-  $("dHx").onclick=function(){$("dH").close()};
-  async function ofereceMigracao(){
-    var o=await F.getDoc(F.doc(fs,"planta","maquinas")),l=o.exists()?(o.data().lista||[]):[];
-    if(!l.length)return;
-    var ok=await dialogo("Migrar para o novo formato","Encontrei "+l.length+" pontos no formato antigo. Copiar para o novo formato, com um registro por ponto e histórico? O documento antigo continua guardado como backup.",null,null,"Migrar");
-    if(ok){M=l;migrando=true;save();lista();draw();toast("Migrando "+l.length+" pontos…")}
-  }
+  DB={fs:fs,doc:F.doc,setDoc:F.setDoc,getDoc:F.getDoc,Bytes:F.Bytes,collection:F.collection,query:F.query,where:F.where,orderBy:F.orderBy,limit:F.limit,getDocs:F.getDocs,writeBatch:F.writeBatch,runTransaction:F.runTransaction,serverTimestamp:F.serverTimestamp};
   $("bLogin").onclick=function(){
     if(auth.currentUser)Au.signOut(auth);
     else Au.signInWithPopup(auth,new Au.GoogleAuthProvider()).catch(function(e){aviso("Não foi possível entrar ("+(e.code||e.message)+").")})};
   Au.onAuthStateChanged(auth,async function(u){
     if(unsub){unsub();unsub=null}
-    M=[];Mb={};canEdit=false;podeBaixar=false;mode="ver";sel=null;D=null;base=null;ED={del:[],add:[],esc:0};limpaSel();lin=false;mede=false;addMode=false;cur=[];mp=[];perfil="todos";filtro="todos";soVenc=false;mostraAlc=false;$("ver").value="todos";montaTipos();lista();ui();draw();
+    M=[];canEdit=false;mode="ver";sel=null;D=null;base=null;ED={del:[],add:[],esc:0};selE={};lin=false;mede=false;addMode=false;cur=[];mp=[];if(v3.on)fecha3d();perfil="todos";filtro="todos";soVenc=false;mostraAlc=false;Mbase={};verED=0;carregadoED=false;edLast="";temMig=false;dM=false;dE=false;errSv=false;$("ver").value="todos";montaTipos();lista();ui();draw();
     logado=!!u;$("bLogin").textContent=u?"Sair":"Entrar com Google";
-    if(!u){aviso("Entre com o Google para ver as máquinas.");return}
+    if(!u){aviso("Entre com o Google para ver a planta e os pontos.");return}
     var mail=(u.email||"").toLowerCase();eu=mail;
     try{var a=await F.getDoc(F.doc(fs,"config","acesso")),d0=a.data(),
         lc=function(l){return (l||[]).map(function(x){return String(x).toLowerCase()})},
         sS=lc(d0.sesmt).indexOf(mail)>-1,sM=lc(d0.manutencao).indexOf(mail)>-1;
-      canEdit=lc(d0.editores).indexOf(mail)>-1;podeBaixar=canEdit||lc(d0.exportadores).indexOf(mail)>-1;
+      canEdit=lc(d0.editores).indexOf(mail)>-1;
       perfil=sS&&!sM?"sesmt":sM&&!sS?"manut":"todos";montaTipos();lista()}
     catch(e){aviso("Sem acesso. Peça ao dono para liberar o e-mail "+mail+".");return}
     aviso("");
     carregaDesenho().catch(function(){aviso("Não consegui carregar a planta.")});
-    var v1=false,v2=false;
-    var migrou=false,q=perfil==="sesmt"||perfil==="manut"?F.query(F.collection(fs,"pontos"),F.where("area","==",perfil)):F.collection(fs,"pontos");
-    var u1=F.onSnapshot(q,function(s){
-      if(s.metadata.hasPendingWrites||dM||drag)return;
-      var l=[],mb={},por=null;
-      s.forEach(function(d){var o=d.data();o.id=d.id;l.push(o);mb[d.id]=limpo(o)});
-      s.docChanges().forEach(function(c){var p=c.doc.data().por;if(p&&p!==eu)por=p});
-      if(por&&v1){avisoTemp("Pontos atualizados por "+por+" · o histórico de desfazer foi reiniciado");pilha=[];pilhaR=[];ui()}v1=true;
-      M=l;Mb=mb;lista();draw();
-      if(s.empty&&canEdit&&perfil==="todos"&&!migrou){migrou=true;ofereceMigracao()}},
-      function(){aviso("Sem acesso aos dados.")});
-    var u2=F.onSnapshot(F.doc(fs,"planta","edicoes"),function(s){
-      if(s.metadata.hasPendingWrites)return;
-      var d2=s.exists()?s.data():null;if(d2&&d2.por&&d2.por!==eu&&v2){avisoTemp("Linhas atualizadas por "+d2.por+" · o histórico de desfazer foi reiniciado");pilha=[];pilhaR=[];ui()}v2=true;
-      try{aplicaED(s.exists()?JSON.parse(s.data().j):{del:[],add:[],esc:0})}catch(e){}},function(){});
+    var ini1=true,
+        qP=perfil==="todos"?F.collection(fs,"pontos"):F.query(F.collection(fs,"pontos"),F.where("area","==",perfil==="sesmt"?"sesmt":"manut"));
+    var u1=F.onSnapshot(qP,function(sn){var i0=ini1;ini1=false;aplicaPontos(sn,i0);if(i0)checaMig()},
+      function(e){aviso("Sem acesso aos pontos ("+((e&&e.code)||"erro")+"). Confira se as regras novas foram publicadas.")});
+    var u2=F.onSnapshot(F.doc(fs,"planta","edicoes"),function(sn){aplicaMeta(sn)},function(){});
     unsub=function(){u1();u2()};
     ui();
   });
@@ -867,8 +1175,8 @@ async function iniciaFirebase(){
 // início
 montaTipos();
 size();
-if(window.ResizeObserver){var rq=0;new ResizeObserver(function(){cancelAnimationFrame(rq);rq=requestAnimationFrame(function(){size();if(D){base=null;renderBase()}else draw()})}).observe($("stage"))}
-if(FIREBASE){iniciaFirebase().catch(function(){aviso("Erro ao iniciar o login.")});aviso("Entre com o Google para ver as máquinas.")}
+if(window.ResizeObserver){var rq=0;new ResizeObserver(function(){cancelAnimationFrame(rq);rq=requestAnimationFrame(function(){size();if(v3.on){size3d();return}if(D){base=null;renderBase()}else draw()})}).observe($("stage"))}
+if(FIREBASE){iniciaFirebase().catch(function(){aviso("Erro ao iniciar o login.")});aviso("Entre com o Google para ver a planta e os pontos.")}
 else{try{M=JSON.parse(localStorage.getItem("planta_maquinas")||"[]")}catch(e){M=[]}
   try{var e0=JSON.parse(localStorage.getItem("planta_edicoes")||"null");if(e0){e0.del=e0.del||[];e0.add=e0.add||[];ED=e0}}catch(e){}
   lista()}
